@@ -1,0 +1,16 @@
+group_code,ksh_code,name_hu,parent_code
+TOTAL,K439_9=,Mindösszesen,
+1,K439_1=,"Élelmiszerek, italok, dohány",TOTAL
+10,K439_10,Élelmiszer és élő állat,1
+11,K439_11,Ital és dohány,1
+2,K439_2=,Nyersanyagok,TOTAL
+22,K439_22,Nem étkezési célú nyersanyag (fűtőanyag nélkül),2
+24,K439_24,"Állati és növényi olaj, zsír és viasz",2
+3,K439_3=,Energiahordozók,TOTAL
+33,K439_33,"Ásványi fűtőanyag, kenőanyag és hasonló anyag",3
+4,K439_4=,Feldolgozott termékek,TOTAL
+45,K439_45,Vegyi áru és hasonló termék,4
+46,K439_46,Feldolgozott termék (anyag szerint csoportosítva),4
+48,K439_48,Különféle feldolgozott termék,4
+5,K439_5=,Gépek és szállítóeszközök,TOTAL
+57,K439_57,Gépek és szállítóeszközök,5

@@ -1,0 +1,48 @@
+# Annual review reminder (design plan §3.3): once a year, open a checklist
+# issue so the slow-moving assumptions get re-examined. One tiny job per year.
+# 08:15 UTC on 7 Jan = 09:15 CET; exact time is irrelevant for a reminder.
+# Deduped by title (year), so manual dispatch + cron cannot double-open.
+
+name: Annual review reminder
+
+"on":
+  schedule:
+    - cron: "15 8 7 1 *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    name: Open annual review issue
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create deduped checklist issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          year=$(date -u +%Y)
+          gh label create annual-review --force --color 0E8A16 \
+            --description "Yearly methodology/data review" >/dev/null
+          title="[annual-review] $year data & methodology review"
+          existing=$(gh issue list --limit 200 --state open --label annual-review \
+            --search "in:title \"$title\"" --json number \
+            --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "Issue #$existing already open for $year; not duplicating."
+            exit 0
+          fi
+          body=$(cat <<'EOF'
+          Yearly review checklist (design plan §3.3):
+
+          - [ ] Deflator re-anchor check: KE chain (goods) and SG splice (services) still anchored correctly? New base year / methodology change at KSH?
+          - [ ] Partner-universe diff vs current Statinfo inventory (new/removed partner codes, member-code meaning changes — reconciliation keys are (cube, code) pairs).
+          - [ ] Taxonomy/mapping review: 26-group overview classification, KN2 names, EBOPS hierarchy, SITC→KN2 and EBOPS→SG deflator mappings.
+          - [ ] Gate windows vs KSH release calendar: still accurate? Check last year's missed-release issues for drift.
+          - [ ] Repo size: parquet history growth vs the 500 MB revisit threshold (plan §3.4).
+          - [ ] kshstatinfo version: any newer release worth adopting (inventory refresh, bug fixes)?
+          EOF
+          )
+          gh issue create --title "$title" --label annual-review --body "$body"

@@ -1,0 +1,99 @@
+product_code,ksh_code,name_hu,overview_group,sitc
+01,K921_01,Élő állatok,"Élő állatok, állati termékek",10
+02,K921_02,"Élelmezési célra alkalmas hús, vágási melléktermék és belsőség","Élő állatok, állati termékek",10
+03,K921_03,"Halak, rákok, puhatestű és más gerinctelen víziállatok","Élő állatok, állati termékek",10
+04,K921_04,Tejtermékek; madártojás; természetes méz; élelmezési célra alkalmas állati eredetű élelmiszerek,"Élő állatok, állati termékek",10
+05,K921_05,"Állati eredetű termékek (kiv. az élelmezésre alkalmas húsokat, belsőségeket, vágási melléktermékeket, a vízi állatokból származó ehető készítményeket és a tejtermékeket)","Élő állatok, állati termékek",22
+06,K921_06,"Élő fa és egyéb növény; hagyma, gumó, gyökér és hasonló; vágott virág és díszítő lombozat",Növényi termékek,22
+07,K921_07,"Élelmezési célra alkalmas zöldségfélék, gyökerek és gumók",Növényi termékek,10
+08,K921_08,Élelmezési célra alkalmas gyümölcs és dió; citrusfélék és a dinnyefélék héja,Növényi termékek,10
+09,K921_09,"Kávé, tea, matétea és fűszerek",Növényi termékek,10
+10,K921_10,Gabonafélék,Növényi termékek,10
+11,K921_11,Malomipari termékek; maláta; keményítő; inulin; búzasikér,Növényi termékek,10
+12,K921_12,Olajos magvak és olajtartalmú gyümölcsök; különféle magvak és gyümölcsök; ipari és gyógynövények; szalma és takarmány,Növényi termékek,22
+13,K921_13,"Sellak; mézga, gyanta és más növényi nedv és kivonat",Növényi termékek,22
+14,K921_14,Növényi eredetű nyersanyag fonásra; másutt nem említett növényi termék,Növényi termékek,22
+15,K921_15,Állati és növényi zsír és olaj; ezek bontási terméke; elkészített ételzsír; állati és növényi eredetű viasz,Zsírok és olajok,24
+16,K921_16,"Húsból, halból, rák, rákféléből és puhatestű, valamint más gerinctelen víziállatból készült termék","Feldolgozott élelmiszerek, italok és dohány",10
+17,K921_17,Cukor és cukoráruk,"Feldolgozott élelmiszerek, italok és dohány",10
+18,K921_18,Kakaó és kakaókészítmények,"Feldolgozott élelmiszerek, italok és dohány",10
+19,K921_19,"Gabona, liszt, keményítő vagy tej felhasználásával készült termék; cukrászati termék","Feldolgozott élelmiszerek, italok és dohány",10
+20,K921_20,"Zöldségfélékből, gyümölcsből, dióból és más növényrészekből előállított készítmények","Feldolgozott élelmiszerek, italok és dohány",10
+21,K921_21,"Kávé- és teakivonatok, élesztő, mártások, levesek, homogenizált összetett élelmiszerkészítmények; fagylalt, étrend kiegészítők, élelmiszer alapanyagok, élelmiszer adalékanyagok","Feldolgozott élelmiszerek, italok és dohány",10
+22,K921_22,"Italok, szesz és ecet","Feldolgozott élelmiszerek, italok és dohány",11
+23,K921_23,Az élelmiszeripar melléktermékei és hulladékai; elkészített állati takarmány,"Feldolgozott élelmiszerek, italok és dohány",10
+24,K921_24,Dohány és feldolgozott dohánypótló,"Feldolgozott élelmiszerek, italok és dohány",11
+25,K921_25,"Ásványok (kiv. ércek, energiahordozók, drágakövek és féldrágakövek)","Ásványi termékek, tüzelőanyagok, áram",22
+26,K921_26,"Ércek, salakok és hamuk","Ásványi termékek, tüzelőanyagok, áram",22
+27,K921_27,"Ásványi tüzelőolajok, ásványi olajok és ezek desztillátumai; bitumenes anyagok; ásványi viaszok; elektromos energia","Ásványi termékek, tüzelőanyagok, áram",33
+28,K921_28,"Kémiai elemek; szervetlen vegyi anyagok; szervetlen vagy szerves vegyületek nemesfémből, ritka földfémből, radioaktív elemekből vagy izotópokból",Vegyi termékek,45
+29,K921_29,Szerves vegyi anyagok,Vegyi termékek,45
+30,K921_30,Gyógyszeripari termékek,Vegyi termékek,45
+31,K921_31,Trágyázószerek,Vegyi termékek,45
+32,K921_32,"Cserző- és színezőkivonatok; tanninok és származékaik; festőanyagok, pigmentek és más színezékek; festékek, lakkok; gitt és masztix; tinták",Vegyi termékek,45
+33,K921_33,"Illóolajok és rezinoidok; illatszerek, szépség- és testápoló készítmények",Vegyi termékek,45
+34,K921_34,"Szappanok, szerves felületaktív anyagok, mosószerek, műviaszok, elkészített viaszok, fényesítő anyagok, gyertyák, mintázó anyagok",Vegyi termékek,45
+35,K921_35,Fehérjeanyagok; átalakított keményítők; enyvek; enzimek,Vegyi termékek,45
+36,K921_36,Puskapor és robbanóanyagok; pirotechnikai készítmények; gyufa; piroforos ötvözetek; gyúlékony anyagok,Vegyi termékek,45
+37,K921_37,Fényképészeti és mozgófényképészeti termékek,Vegyi termékek,45
+38,K921_38,"A vegyipar termékei (kiv. vegyileg egységes vegyületek, gyógyszeripari termékek, műtrágyák, cserző- és festőanyagok, mosó- és kozmetikai szerek, fehérjék, ragasztók, pirotechnikai és fényképészeti cikkek)",Vegyi termékek,45
+39,K921_39,Műanyagok és ezekből készült áruk,Műanyag- és gumiáruk,46
+40,K921_40,Gumi és ebből készült áruk,Műanyag- és gumiáruk,46
+41,K921_41,Nyersbőr (kiv. szőrme) és kikészített bőr,"Bőr-, szőrmeáruk és nyergek",46
+42,K921_42,"Bőráruk; nyerges- és szíjgyártó-áruk; utazási cikkek, táskák; állati bélből, aranyverő-hártyából, hólyagból vagy ínból készült áruk","Bőr-, szőrmeáruk és nyergek",48
+43,K921_43,"Szőrme, műszőrme; ezekből készült áruk","Bőr-, szőrmeáruk és nyergek",48
+44,K921_44,Fa és faipari termékek; faszén,"Fa-, parafa- és szalmaáruk",46
+45,K921_45,Parafa és parafaáruk,"Fa-, parafa- és szalmaáruk",46
+46,K921_46,Fonásanyagból készült áruk; kosárkötő- és fonásáruk; luffatökből készült áruk,"Fa-, parafa- és szalmaáruk",46
+47,K921_47,papíripari rostanyag fából vagy más cellulóztartalmú anyagból; hulladék vagy használt papír és karton,Papíripari termékek és nyomtatványok,22
+48,K921_48,"Papír és karton; papíripari rostanyagból, papírból vagy kartonból készült áruk",Papíripari termékek és nyomtatványok,46
+49,K921_49,"Nyomdaipari termékek; kézirat, gépírásos szöveg és tervrajz",Papíripari termékek és nyomtatványok,48
+50,K921_50,Selyem,Textilanyagok,46
+51,K921_51,"Gyapjú, finom és durva állati szőr; lószőr-fonal és -szövet",Textilanyagok,46
+52,K921_52,Pamut,Textilanyagok,46
+53,K921_53,"Növényi textilszálak, (kiv. a pamut); papírfonal és papírszövet",Textilanyagok,22
+54,K921_54,Végtelen műszálak,Textilanyagok,46
+55,K921_55,Vágott műszálak,Textilanyagok,46
+56,K921_56,"Vatta, nemez és nem szőtt textília; különleges fonalak; zsineg, kötél és hajókötél és ezekből készült áruk",Textilanyagok,46
+57,K921_57,szőnyegek és textil padlóborítók,Textilanyagok,46
+58,K921_58,Különleges szövetek; bolyhos szövetek; csipke; kárpit; paszomány; hímzés,Textilanyagok,46
+59,K921_59,"Impregnált, bevont, beborított vagy rétegelt szövetek; műszaki textiláru",Textilanyagok,46
+60,K921_60,Kötött és hurkolt kelmék,Textilanyagok,46
+61,K921_61,"Kötött és hurkolt ruházati cikkek, kellékek és tartozékok",Ruházat és kész textiláruk,48
+62,K921_62,"Ruházati cikkek, kellékek és tartozékok textilanyagból (kiv. a kötött és hurkolt árukat)",Ruházat és kész textiláruk,48
+63,K921_63,Készáruk textilből (kiv. ruházati cikkek); textiláru készítéséhez való készletek; használt textiláru és rongy,Ruházat és kész textiláruk,46
+64,K921_64,"Lábbeli, lábszárvédő és ezek részei","Lábbeli, fejfedők és tolláruk",48
+65,K921_65,"Kalap és más fejfedő, valamint ezek részei","Lábbeli, fejfedők és tolláruk",48
+66,K921_66,"Esernyő, napernyő, sétapálca, bot, botszék, ostor, lovaglókorbács és ezek részei","Lábbeli, fejfedők és tolláruk",48
+67,K921_67,"Kikészített toll és pehely, valamint ezekből készült áruk; művirágok, valamint emberhajból készült cikkek","Lábbeli, fejfedők és tolláruk",48
+68,K921_68,"Kőből, gipszből, cementből, azbesztből és más ásványi anyagból készült áru","Kő-, üveg- és kerámiatermékek",46
+69,K921_69,Kerámiai termékek,"Kő-, üveg- és kerámiatermékek",46
+70,K921_70,Üveg és üvegáruk,"Kő-, üveg- és kerámiatermékek",46
+71,K921_71,"Gyöngy, drágakő, féldrágakő, nemesfém, nemesfémmel plattírozott fém és ezekből készült áruk; ékszerutánzat; érme",Nemesfémek és drágakövek,48
+72,K921_72,Vas és acél elsődleges formában vagy félgyártmányként,Vas- és acéltermékek,46
+73,K921_73,Vas- és acéláruk,Vas- és acéltermékek,46
+74,K921_74,Réz és ebből készült áruk,Színesfémek,46
+75,K921_75,Nikkel és ebből készült áruk,Színesfémek,46
+76,K921_76,Alumínium és ebből készült áruk,Színesfémek,46
+78,K921_78,Ólom és ebből készült áru,Színesfémek,46
+79,K921_79,Cink és ebből készült áru,Színesfémek,46
+80,K921_80,Ón és ebből készült áruk,Színesfémek,46
+81,K921_81,"Nem nemesfémek (kiv. a vas, acél, réz, nikkel, alumínium, ólom, cink és ón), cermet, és ezekből készült áruk",Színesfémek,46
+82,K921_82,"Szerszámok, kézművesáruk, evőeszközök és mindezek részei nem nemesfémből",Fémáruk és szerszámok,46
+83,K921_83,"Lakás-, épület- és bútor-felszerelési tárgyak, irodai eszközök, díszítő jellegű tárgyak, jelző- és záróeszközök, valamint hegesztő anyagok nem nemesfémből",Fémáruk és szerszámok,46
+84,K921_84,"Atomreaktorok, kazánok, gépek és mechanikus berendezések; ezek alkatrészei","Mechanikus és elektromos gépek, berendezések",57
+85,K921_85,"Elektromos gépek, elektromos felszerelések és ezek alkatrészei; hangfelvevő és -visszaadó, televíziós kép- és hangfelvevő és -visszaadó készülékek, ezek alkatrészei és tartozékai","Mechanikus és elektromos gépek, berendezések",57
+86,K921_86,Sínhez kötött járművek és részeik; sínpálya felszerelései; mechanikus közlekedési jelzőberendezések; konténerek,Vasúti és közúti járművek,57
+87,K921_87,Közúti járművek és ezek alkatrészei,Vasúti és közúti járművek,57
+88,K921_88,"Légi járművek, űrhajók és ezek részei",Légi járművek és hajók,57
+89,K921_89,"Hajó, csónak és más úszószerkezet",Légi járművek és hajók,57
+90,K921_90,"Optikai, fényképészeti, mozgófényképészeti, mérő-, ellenőrző-, precíziós, orvosi vagy sebészeti műszerek és készülékek; mindezek alkatrészei és tartozékai","Optikai, mérő- és orvosi műszerek",48
+91,K921_91,Órák és ezek alkatrészei,Órák és hangszerek,48
+92,K921_92,"Zenei eszközök, ezek alkatrészei és tartozékai",Órák és hangszerek,48
+93,K921_93,"Fegyver, lőszer és ezek alkatrészei és tartozékai",Fegyverek és lőszerek,48
+94,K921_94,Bútor és ágyfelszerelés; világító felszerelések; előre gyártott épület,"Bútorok, játékok és feldolgozott áruk",48
+95,K921_95,"Játékok, játékszerek, sporteszközök és mindezek alkatrésze, tartozéka","Bútorok, játékok és feldolgozott áruk",48
+96,K921_96,"Megmunkált természetes anyagok; rövidáruk; írószerek, irodai szerek; dohányzó felszerelések","Bútorok, játékok és feldolgozott áruk",48
+97,K921_97,"Művészeti tárgyak, gyűjteménydarabok és régiségek",Művészeti és egyéb termékadatok,48
+99,K921_99,Speciális kódok,Művészeti és egyéb termékadatok,TOTAL
+TOTAL,K921A01_TOTAL,Mindösszesen,,TOTAL

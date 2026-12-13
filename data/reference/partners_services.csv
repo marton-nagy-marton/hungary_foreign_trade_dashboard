@@ -1,0 +1,411 @@
+partner_code,ksh_code,name_hu,kind,in_quarterly,in_annual_cross
+1B,K271_1B,ENSZ Szervezetek,institution,1,0
+1C,K271_1C,Nemzetközi Valutaalap (IMF),institution,1,0
+1D,K271_1D,Kereskedelmi Világszervezet (WTO),institution,1,0
+1E,K271_1E,Nemzetközi Újjáépítési és Fejlesztési Bank (IBRD),institution,1,0
+1F,K271_1F,Nemzetközi Fejlesztési Társaság (IDA),institution,1,0
+1G,K271_1G,Egyéb ENSZ Szervezetek,institution,1,0
+1H,K271_1H,UNESCO,institution,1,0
+1J,K271_1J,Élelmezési és Mezőgazdasági Szervezet (FAO),institution,1,0
+1K,K271_1K,WHO,institution,1,0
+1L,K271_1L,Nemzetközi Mezőgazdaság-fejlesztési Alap (IFAD),institution,1,0
+1M,K271_1M,Nemzetközi Pénzügyi Társaság (IFC),institution,1,0
+1N,K271_1N,Multiralerális Befektetési Garancia Alap (MIGA),institution,1,0
+1O,K271_1O,UNICEF,institution,1,0
+1P,K271_1P,ENSZ Menekültügyi Főbiztossága (UNHCR),institution,1,0
+1Q,K271_1Q,Egyesült Nemzetek Palesztin Menekülteket Segélyező és Munkaközvetítő Hivatala (UNRWA),institution,1,0
+1R,K271_1R,Nemzetközi Atomenergia Ügynökség (IAEA),institution,1,0
+1S,K271_1S,Nemzetközi Munkaügyi Szervezet (ILO),institution,1,0
+1T,K271_1T,Nemzetközi Távközlési Unió (ITU),institution,1,0
+1U,K271_1U,Egyéb ENSZ Szervezetek,institution,1,0
+1V,K271_1V,Egyetemes Postaegyesület (UPU),institution,1,0
+1Z,K271_1Z,Egyéb ENSZ Szervezetek (2),institution,1,0
+4A,K271_4A,Az Európai Unió intézményei (kivéve ECB),institution,1,0
+4B,K271_4B,Európai Monetáris Rendszer (EMS),institution,1,0
+4C,K271_4C,Európai Beruházási Bank (EIB),institution,1,0
+4D,K271_4D,Európai Bizottság,institution,1,0
+4E,K271_4E,Európai Fejlesztési Alap (EDF),institution,1,0
+4F,K271_4F,Európai Központi Bank (ECB),institution,1,0
+4G,K271_4G,Európai Beruházási Alap (EIF),institution,1,0
+4H,K271_4H,Európai Szén és Acél Közösség (ECSC),institution,1,0
+4I,K271_4I,EU Szomszédsági Beruházási Program,institution,1,0
+4J,K271_4J,A központi költségvetés által finanszírozott egyéb Európai Uniós intézmények,institution,1,0
+4K,K271_4K,Európa Parlament,institution,1,0
+4L,K271_4L,Európai Unió Tanácsa,institution,1,0
+4M,K271_4M,Európai Bíróság,institution,1,0
+4N,K271_4N,Európai Számvevőszék,institution,1,0
+4O,K271_4O,Európai Tanács,institution,1,0
+4P,K271_4P,Európai Gazdasági és Szociális Bizottság (EESC),institution,1,0
+4Q,K271_4Q,Regionális Bizottság,institution,1,0
+4R,K271_4R,EU-Afrika Infrastrukturális Hitel Alap,institution,1,0
+4S,K271_4S,Európai Stabilitási Mechanizmus (ESM),institution,1,0
+4T,K271_4T,Európai Felügyeleti Hatóságok Közös Bizottsága (ESAs),institution,1,0
+4U,K271_4U,EURATOM,institution,1,0
+4V,K271_4V,Euro-Mediterrán Beruházási és Kereskedelmi Program,institution,1,0
+4W,K271_4W,Európai Pénzügyi Stabilitási Intézmény (EFSF),institution,1,0
+4Z,K271_4Z,"Egyéb EU intézmények, szervezetek, szervek (ECB-n kívül)",institution,1,0
+5A,K271_5A,Gazdasági Együttműködési és Fejlesztési Szervezet (OECD),institution,1,0
+5B,K271_5B,Nemzetközi Fizetések Bankja (BIS),institution,1,0
+5C,K271_5C,Amerika-közi Fejlesztési Bank (IADB),institution,1,0
+5D,K271_5D,Afrikai Fejlesztési Bank (AfDB),institution,1,0
+5E,K271_5E,Ázsiai Fejlesztési Bank (AsDB),institution,1,0
+5F,K271_5F,Európai Újjáépítési és Fejlesztési Bank (EBRD),institution,1,0
+5G,K271_5G,Amerika-közi Beruházási Társaság (IIC),institution,1,0
+5H,K271_5H,Északi Beruházási Bank (NIB),institution,1,0
+5I,K271_5I,Kelet-Karibi Központi Bank (ECCB),institution,1,0
+5J,K271_5J,Nemzetközi Gazdasági Együttműködési Bank (IBEC),institution,1,0
+5K,K271_5K,Nemzetközi Beruházási Bank (IIB),institution,1,0
+5L,K271_5L,Karibi Fejlesztési Bank (CDB),institution,1,0
+5M,K271_5M,Arab Pénzügyi Alap (AMF),institution,1,0
+5N,K271_5N,Arab Bank Afrika Gazdasági Fejlesztéséért (BADEA),institution,1,0
+5O,K271_5O,Nyugat-Afrikai Államok Központi Bankja (BCEAO),institution,1,0
+5P,K271_5P,Közép-Afrikai Államok Fejlesztési Bankja (CASDB),institution,1,0
+5Q,K271_5Q,Afrikai Fejlesztési Alap,institution,1,0
+5R,K271_5R,Ázsiai Fejlesztési Alap,institution,1,0
+5S,K271_5S,Egyesített Különleges Fejlesztési Alap,institution,1,0
+5T,K271_5T,Közép-amerikai Gazdasági Integrációs Bank (CABEI),institution,1,0
+5U,K271_5U,Andesi Fejlesztési Testület (ADC),institution,1,0
+5V,K271_5V,Egyéb nemzetközi szervezetek (pénzügyi intézmények),institution,1,0
+5W,K271_5W,Közép-Afrikai Államok Bankja (BEAC),institution,1,0
+5X,K271_5X,Közép-Afrikai Gazdasági és Monetáris Közösség (CEMAC),institution,1,0
+5Y,K271_5Y,Kelet-Karibi Valutaunió (ECCU),institution,1,0
+5Z,K271_5Z,Egyéb Nemzetközi Pénzügyi Szervezetek,institution,1,0
+60,K271_60,Európai országok (nem részletezett),residual,1,1
+62,K271_62,EU-15 (nem részletezett),institution,1,0
+63,K271_63,Új EU tagok (2004+2007+2013) (nem részletezett),residual,1,0
+64,K271_64,EU-28-en kívüli európai országok (nem részletezett),institution,1,0
+65,K271_65,Amerikai országok (nem részletezett),residual,1,1
+66,K271_66,Ázsiai országok (nem részletezett),residual,1,1
+68,K271_68,EU - 27-en kívüli európai országok (nem részletezett),residual,1,0
+69,K271_69,"Egyéb országok (Afrika, Ausztrália és Óceánia, nem besorolt) nem részletezett",residual,1,0
+6A,K271_6A,Egyéb nemzetközi szervezetek (nem pénzügyi intézmények),institution,1,0
+6B,K271_6B,NATO (Észak-Atlanti Szerződés Szervezete),institution,1,0
+6C,K271_6C,Európa Tanács,institution,1,0
+6D,K271_6D,Vöröskereszt Nemzetközi Bizottsága (ICRC),institution,1,0
+6E,K271_6E,Európai Űrügynökség (ESA),institution,1,0
+6F,K271_6F,Európai Szabadalmi Hivatal (EPO),institution,1,0
+6G,K271_6G,EUROCONTROL - Európai Szervezet a Légi Közlekedés Biztonságáért,institution,1,0
+6H,K271_6H,Európai Műholdas Távközlési Szervezet (EUTELSAT),institution,1,0
+6I,K271_6I,Nyugat-Afrikai Gazdasági és Monetáris Unió (WAEMU),institution,1,0
+6J,K271_6J,Nemzetközi Műholdas Távközlési Szervezet (INTELSAT),institution,1,0
+6K,K271_6K,Európai Műsorszóró Szövetség (EBU/UER),institution,1,0
+6L,K271_6L,Meteorológiai Műholdak Hasznosításának Európai Szervezete (EUMETSAT),institution,1,0
+6M,K271_6M,Európai Déli Obszervatórium (ESO),institution,1,0
+6N,K271_6N,Európai Középtávú Előrejelző Központ (ECMWF),institution,1,0
+6O,K271_6O,Európai Molekuláris Biológiai Laboratórium (EMBL),institution,1,0
+6P,K271_6P,Európai Nukleáris Kutatóintézet (CERN),institution,1,0
+6Q,K271_6Q,Nemzetközi Migrációs Szervezet (IOM),institution,1,0
+6R,K271_6R,Iszlám Fejlesztési Bank (IDB),institution,1,0
+6S,K271_6S,Eurázsiai Fejlesztési Bank (EDB),institution,1,0
+6T,K271_6T,Hitelintézetek Párizsi Klubja,institution,1,0
+6U,K271_6U,Európa Tanács Fejlesztési Bankja (CEB),institution,1,0
+6Z,K271_6Z,Egyéb nemzetközi szervezet (nem pénzügyi intézmény),institution,1,0
+70,K271_70,EU-14 (nem részletezett),residual,1,0
+7A,K271_7A,Nyugat-afrikai Gazdasági és Monetáris Unió (WAEMU),institution,1,0
+7B,K271_7B,Iszlám Fejlesztési Bank (IDB),institution,1,0
+7C,K271_7C,Eurázsiai Fejlesztési Bank (EDB),institution,1,0
+7D,K271_7D,Hitelintézetek Párizsi Klubja,institution,1,0
+7E,K271_7E,Európa Tanács Fejlesztési Bankja (CEB),institution,1,0
+7F,K271_7F,Hitel és Beruházási Biztosítók Nemzetközi Uniója,institution,1,0
+7G,K271_7G,Fekete-tengeri Kereskedelmi és Fejlesztési Bank,institution,1,0
+7H,K271_7H,Afrikai Export-Import Bank (AFREXIMBANK),institution,1,0
+7I,K271_7I,Latin-Amerikai Külkereskedelmi Bank (BLADEX),institution,1,0
+7J,K271_7J,Latin-Amerikai Tartalékalap (FLAR),institution,1,0
+7K,K271_7K,Belga-Kongói Amortizációs és Kereskedelmi Alap,institution,1,0
+7L,K271_7L,Nemzetközi Védőoltási Pénzügyi Mechanizmus (IFFIm),institution,1,0
+7M,K271_7M,Európai Társaság Vasúti Gördülőanyag Beszerzésére (EUROFIMA),institution,1,0
+7O,K271_7O,Kelet- és Dél-afrikai Kereskedelmi és Fejlesztési Bank,institution,1,0
+7Z,K271_7Z,"Nemzetközi szervezetek, EU intézmények kivételével",institution,1,0
+8A,K271_8A,Hitel és Beruházási Biztosítók Nemzetközi Uniója,institution,1,0
+95,K271_95,"Fiktív, ezen belül 1",institution,1,0
+96,K271_96,"Fiktív, ezen belül 2",institution,1,0
+99,K271_99,Egyéb nem részletezett országok összesen,residual,1,1
+A1,K271_A1,Amerikai országok,aggregate,1,1
+A2,K271_A2,Észak-amerikai országok,aggregate,0,1
+A7,K271_A7,Dél-amerikai országok,aggregate,0,1
+AD,K271_AD,Andorra,country,1,0
+AE,K271_AE,Egyesült Arab Emírségek,country,1,1
+AF,K271_AF,Afganisztán,country,1,0
+AG,K271_AG,Antigua és Barbuda,country,1,0
+AI,K271_AI,Anguilla,country,1,0
+AL,K271_AL,Albánia,country,1,0
+AM,K271_AM,Örményország,country,1,0
+AN,K271_AN,Holland Antillák,country,1,0
+AO,K271_AO,Angola,country,1,0
+AQ,K271_AQ,Antarktisz,country,1,0
+AR,K271_AR,Argentína,country,1,1
+AS,K271_AS,Amerikai Szamoa,country,1,0
+AT,K271_AT,Ausztria,country,1,1
+AU,K271_AU,Ausztrália,country,1,1
+AW,K271_AW,Aruba,country,1,0
+AX,K271_AX,Aaland szigetek,country,1,0
+AZ,K271_AZ,Azerbajdzsán,country,1,0
+B6,K271_B6,EU-27,aggregate,1,1
+B7,K271_B7,EU-14,aggregate,1,0
+B8,K271_B8,EU-27 új tagországok,aggregate,1,0
+B9,K271_B9,EU-27-on kívüli európai országok,aggregate,1,1
+BA,K271_BA,Bosznia-Hercegovina,country,1,0
+BB,K271_BB,Barbados,country,1,0
+BD,K271_BD,Banglades,country,1,0
+BE,K271_BE,Belgium,country,1,1
+BF,K271_BF,Burkina Faso,country,1,0
+BG,K271_BG,Bulgária,country,1,1
+BH,K271_BH,Bahrein,country,1,0
+BI,K271_BI,Burundi,country,1,0
+BJ,K271_BJ,Benin,country,1,0
+BL,K271_BL,Saint-Barthélemy,country,1,0
+BM,K271_BM,Bermuda,country,1,0
+BN,K271_BN,Brunei,country,1,0
+BO,K271_BO,Bolívia,country,1,0
+BQ,K271_BQ,"Bonaire, Sint Eustatius és Saba",country,1,0
+BR,K271_BR,Brazília,country,1,1
+BS,K271_BS,Bahama-szigetek,country,1,0
+BT,K271_BT,Bhután,country,1,0
+BV,K271_BV,Bouvet-sziget,country,1,0
+BW,K271_BW,Botswana,country,1,0
+BY,K271_BY,Fehéroroszország,country,1,0
+BZ,K271_BZ,Belize,country,1,0
+CA,K271_CA,Kanada,country,1,1
+CC,K271_CC,Kókusz-szigetek,country,1,0
+CD,K271_CD,Kongói Demokratikus Köztársaság,country,1,0
+CF,K271_CF,Közép-afrikai Köztársaság,country,1,0
+CG,K271_CG,Kongó,country,1,0
+CH,K271_CH,Svájc,country,1,1
+CI,K271_CI,Elefántcsontpart,country,1,0
+CK,K271_CK,Cook-szigetek,country,1,0
+CL,K271_CL,Chile,country,1,0
+CM,K271_CM,Kamerun,country,1,0
+CN,K271_CN,Kína,country,1,1
+CO,K271_CO,Kolumbia,country,1,0
+CR,K271_CR,Costa Rica,country,1,0
+CU,K271_CU,Kuba,country,1,0
+CV,K271_CV,Zöld-foki Köztársaság,country,1,0
+CW,K271_CW,Curacao,country,1,0
+CX,K271_CX,Karácsony-sziget,country,1,0
+CY,K271_CY,Ciprus,country,1,1
+CZ,K271_CZ,Csehország,country,1,1
+D1,K271_D1,EU-28,aggregate,1,1
+D2,K271_D2,EU-15,aggregate,1,0
+D3,K271_D3,EU-28 új tagországok,aggregate,1,0
+D5,K271_D5,EU-28-on kívüli európai országok,aggregate,1,1
+DE,K271_DE,Németország,country,1,1
+DJ,K271_DJ,Dzsibuti,country,1,0
+DK,K271_DK,Dánia,country,1,1
+DM,K271_DM,Dominikai Közösség,country,1,0
+DO,K271_DO,Dominikai Köztársaság,country,1,0
+DZ,K271_DZ,Algéria,country,1,1
+E1,K271_E1,Európai országok,aggregate,1,1
+E7,K271_E7,Amerikai országok,aggregate,1,1
+E8,K271_E8,Észak-amerikai országok,aggregate,0,1
+EC,K271_EC,Ecuador,country,1,0
+EE,K271_EE,Észtország,country,1,1
+EG,K271_EG,Egyiptom,country,1,1
+EH,K271_EH,Nyugat-Szahara,country,1,0
+ER,K271_ER,Eritrea,country,1,0
+ES,K271_ES,Spanyolország,country,1,1
+ET,K271_ET,Etiópia,country,1,0
+EU27,derived,EU-27 (jelenlegi összetétel),aggregate,1,1
+F1,K271_F1,Dél-amerikai országok,aggregate,0,1
+F2,K271_F2,Ázsiai országok,aggregate,1,1
+F3,K271_F3,Közel- és közép-ázsiai országok,aggregate,0,1
+F6,K271_F6,Egyéb ázsiai országok,aggregate,0,1
+FI,K271_FI,Finnország,country,1,1
+FJ,K271_FJ,Fidzsi-szigetek,country,1,0
+FK,K271_FK,Falkland-szigetek,country,1,0
+FM,K271_FM,Mikronézia,country,1,0
+FO,K271_FO,Feröer-szigetek,country,1,0
+FR,K271_FR,Franciaország,country,1,1
+GA,K271_GA,Gabon,country,1,0
+GB,K271_GB,Egyesült Királyság,country,1,1
+GD,K271_GD,Grenada,country,1,0
+GE,K271_GE,Grúzia,country,1,0
+GF,K271_GF,Francia Guyana,country,1,0
+GG,K271_GG,Guernsey,country,1,0
+GH,K271_GH,Ghána,country,1,0
+GI,K271_GI,Gibraltár,country,1,0
+GL,K271_GL,Grönland,country,1,0
+GM,K271_GM,Gambia,country,1,0
+GN,K271_GN,Guinea,country,1,0
+GP,K271_GP,Guadeloupe,country,1,0
+GQ,K271_GQ,Egyenlítői Guinea,country,1,0
+GR,K271_GR,Görögország,country,1,1
+GS,K271_GS,Dél-Georgia és Déli-Sandwich-szigetek,country,1,0
+GT,K271_GT,Guatemala,country,1,0
+GU,K271_GU,Guam,country,1,0
+GW,K271_GW,Bissau-Guinea,country,1,0
+GY,K271_GY,Guyana,country,1,0
+HK,K271_HK,Hongkong,country,1,1
+HM,K271_HM,Heard és McDonald szigetek,country,1,0
+HN,K271_HN,Honduras,country,1,0
+HR,K271_HR,Horvátország,country,1,1
+HT,K271_HT,Haiti,country,1,0
+ID,K271_ID,Indonézia,country,1,0
+IE,K271_IE,Írország,country,1,1
+IL,K271_IL,Izrael,country,1,1
+IM,K271_IM,Man-sziget (Isle of Man),country,1,0
+IN,K271_IN,India,country,1,1
+IO,K271_IO,Brit Indiai-óceáni területek,country,1,0
+IQ,K271_IQ,Irak,country,1,0
+IR,K271_IR,Irán,country,1,0
+IS,K271_IS,Izland,country,1,0
+IT,K271_IT,Olaszország,country,1,1
+JE,K271_JE,Jersey,country,1,0
+JM,K271_JM,Jamaica,country,1,0
+JO,K271_JO,Jordánia,country,1,0
+JP,K271_JP,Japán,country,1,1
+KE,K271_KE,Kenya,country,1,0
+KG,K271_KG,Kirgizisztán,country,1,0
+KH,K271_KH,Kambodzsa,country,1,0
+KI,K271_KI,Kiribati,country,1,0
+KM,K271_KM,Comore-szigetek,country,1,0
+KN,K271_KN,Saint Kitts és Nevis,country,1,0
+KP,K271_KP,Koreai Népi Demokratikus Köztársaság,country,1,0
+KR,K271_KR,Koreai Köztársaság,country,1,0
+KW,K271_KW,Kuvait,country,1,0
+KY,K271_KY,Kajmán-szigetek,country,1,0
+KZ,K271_KZ,Kazahsztán,country,1,0
+LA,K271_LA,Laosz,country,1,0
+LB,K271_LB,Libanon,country,1,0
+LC,K271_LC,Saint Lucia,country,1,0
+LI,K271_LI,Liechtenstein,country,1,0
+LK,K271_LK,Srí Lanka,country,1,0
+LR,K271_LR,Libéria,country,1,0
+LS,K271_LS,Lesotho,country,1,0
+LT,K271_LT,Litvánia,country,1,1
+LU,K271_LU,Luxemburg,country,1,1
+LV,K271_LV,Lettország,country,1,1
+LY,K271_LY,Líbia,country,1,0
+MA,K271_MA,Marokkó,country,1,0
+MC,K271_MC,Monaco,country,1,0
+MD,K271_MD,Moldova,country,1,0
+ME,K271_ME,Montenegró,country,1,0
+MF,K271_MF,Saint-Martin,country,1,0
+MG,K271_MG,Madagaszkár,country,1,0
+MH,K271_MH,Marshall-szigetek,country,1,0
+MK,K271_MK,Észak-Macedónia,country,1,0
+ML,K271_ML,Mali,country,1,0
+MM,K271_MM,Mianmar,country,1,0
+MN,K271_MN,Mongólia,country,1,0
+MO,K271_MO,Makaó,country,1,0
+MP,K271_MP,Észak-Mariana-szigetek,country,1,0
+MQ,K271_MQ,Martinique,country,1,0
+MR,K271_MR,Mauritánia,country,1,0
+MS,K271_MS,Montserrat,country,1,0
+MT,K271_MT,Málta,country,1,1
+MU,K271_MU,Mauritius,country,1,0
+MV,K271_MV,Maldív-szigetek,country,1,0
+MW,K271_MW,Malawi,country,1,0
+MX,K271_MX,Mexikó,country,1,1
+MY,K271_MY,Malajzia,country,1,0
+MZ,K271_MZ,Mozambik,country,1,0
+NA,K271_NA,Namíbia,country,1,0
+NB,K271_NB,Országok szerint nem bontható import/export összeg,country,1,0
+NC,K271_NC,Új-Kaledónia,country,1,0
+NE,K271_NE,Niger,country,1,0
+NF,K271_NF,Norfolk-sziget,country,1,0
+NG,K271_NG,Nigéria,country,1,0
+NI,K271_NI,Nicaragua,country,1,0
+NL,K271_NL,Hollandia,country,1,1
+NO,K271_NO,Norvégia,country,1,1
+NP,K271_NP,Nepál,country,1,0
+NR,K271_NR,Nauru,country,1,0
+NU,K271_NU,Niuei Köztársaság,country,1,0
+NZ,K271_NZ,Új-Zéland,country,1,0
+OM,K271_OM,Omán,country,1,0
+ON,K271_ON,Ország Nélküli (speciális eset),special,1,0
+PA,K271_PA,Panama,country,1,0
+PE,K271_PE,Peru,country,1,0
+PF,K271_PF,Francia Polinézia,country,1,0
+PG,K271_PG,Pápua Új-Guinea,country,1,0
+PH,K271_PH,Fülöp-szigetek,country,1,0
+PK,K271_PK,Pakisztán,country,1,0
+PL,K271_PL,Lengyelország,country,1,1
+PM,K271_PM,Saint-Pierre és Miquelon,country,1,0
+PN,K271_PN,Pitcairn-szigetek,country,1,0
+PR,K271_PR,Puerto Rico,country,1,0
+PS,K271_PS,Palesztin Autonóm Területek,country,1,0
+PT,K271_PT,Portugália,country,1,1
+PW,K271_PW,Palau,country,1,0
+PY,K271_PY,Paraguay,country,1,0
+QA,K271_QA,Katar,country,1,0
+RE,K271_RE,Réunion,country,1,0
+RO,K271_RO,Románia,country,1,1
+RS,K271_RS,Szerbia,country,1,0
+RU,K271_RU,Oroszország,country,1,1
+RW,K271_RW,Ruanda,country,1,0
+S1,K271_S1,Ázsiai országok,aggregate,1,1
+S3,K271_S3,Közel- és közép-ázsiai országok,aggregate,0,1
+S6,K271_S6,Egyéb ázsiai országok,aggregate,0,1
+SA,K271_SA,Szaúd-Arábia,country,1,0
+SB,K271_SB,Salamon-szigetek,country,1,0
+SC,K271_SC,Seychelle-szigetek,country,1,0
+SD,K271_SD,Szudán,country,1,0
+SE,K271_SE,Svédország,country,1,1
+SG,K271_SG,Szingapúr,country,1,0
+SH,K271_SH,Szent Ilona,country,1,0
+SI,K271_SI,Szlovénia,country,1,1
+SJ,K271_SJ,Svalbard és Jan Mayen,country,1,0
+SK,K271_SK,Szlovákia,country,1,1
+SL,K271_SL,Sierra Leone,country,1,0
+SM,K271_SM,San Marino,country,1,0
+SN,K271_SN,Szenegál,country,1,0
+SO,K271_SO,Szomália,country,1,0
+SR,K271_SR,Suriname,country,1,0
+SS,K271_SS,Dél-Szudán,country,1,0
+ST,K271_ST,Sao Tomé és Príncipe,country,1,0
+SV,K271_SV,Salvador,country,1,0
+SX,K271_SX,Sint Maarten,country,1,0
+SY,K271_SY,Szíria,country,1,0
+SZ,K271_SZ,Szváziföld,country,1,0
+TC,K271_TC,Turks- és Caicos-szigetek,country,1,0
+TD,K271_TD,Csád,country,1,0
+TF,K271_TF,Francia déli és antarktiszi területek,country,1,0
+TG,K271_TG,Togo,country,1,0
+TH,K271_TH,Thaiföld,country,1,0
+TJ,K271_TJ,Tadzsikisztán,country,1,0
+TK,K271_TK,Tokelau,country,1,0
+TL,K271_TL,Kelet-Timor,country,1,0
+TM,K271_TM,Türkmenisztán,country,1,0
+TN,K271_TN,Tunézia,country,1,0
+TO,K271_TO,Tonga,country,1,0
+TOTAL,K271_W1,"Összes ország, kivéve Magyarország",total,1,1
+TR,K271_TR,Törökország,country,1,0
+TT,K271_TT,Trinidad és Tobago,country,1,0
+TV,K271_TV,Tuvalu,country,1,0
+TW,K271_TW,Tajvan,country,1,0
+TZ,K271_TZ,Tanzánia,country,1,0
+UA,K271_UA,Ukrajna,country,1,0
+UG,K271_UG,Uganda,country,1,0
+UM,K271_UM,Amerikai Csendes-óceáni szigetek,country,1,0
+US,K271_US,Amerikai Egyesült Államok,country,1,1
+UY,K271_UY,Uruguay,country,1,0
+UZ,K271_UZ,Üzbegisztán,country,1,0
+VA,K271_VA,Vatikán,country,1,0
+VC,K271_VC,Saint Vincent és a Grenadine-szigetek,country,1,0
+VE,K271_VE,Venezuela,country,1,0
+VG,K271_VG,Brit Virgin-szigetek,country,1,0
+VI,K271_VI,Amerikai Virgin-szigetek,country,1,0
+VN,K271_VN,Vietnam,country,1,0
+VU,K271_VU,Vanuatu,country,1,0
+WF,K271_WF,Wallis és Futuna,country,1,0
+WS,K271_WS,Szamoa,country,1,0
+X1,K271_X1,Egyéb EU-28 országok összesen,aggregate,0,1
+X2,K271_X2,Egyéb EU-28-on kívüli országok összesen,aggregate,0,1
+X3,K271_X3,Egyéb Közel- és közép-ázsiai országok összesen,residual,0,1
+X4,K271_X4,Egyéb országok összesen,residual,0,1
+X5,K271_X5,Egyéb Észak-amerikai országok összesen,residual,0,1
+X6,K271_X6,Egyéb Dél-amerikai országok összesen,residual,0,1
+X7,K271_X7,Egyéb Afrikai országok összesen,aggregate,0,1
+X8,K271_X8,Egyéb országok (nem részletezett) összesen,residual,0,1
+XC,K271_XC,Ceuta,country,1,0
+XK,K271_XK,Koszovói Köztársaság,country,1,0
+XL,K271_XL,Melilla,country,1,0
+XP,K271_XP,Egyéb országok (nem részletezett),special,0,1
+XQ,K271_XQ,Afrikai országok,aggregate,0,1
+YE,K271_YE,Jemen,country,1,0
+YT,K271_YT,Mayotte,country,1,0
+Z1,K271_Z1,Egyéb EU-27-on országok összesen,residual,0,1
+Z2,K271_Z2,Egyéb EU-27-on kívüli országok összesen,residual,0,1
+ZA,K271_ZA,Dél-afrikai Köztársaság,country,1,1
+ZM,K271_ZM,Zambia,country,1,0
+ZW,K271_ZW,Zimbabwe,country,1,0

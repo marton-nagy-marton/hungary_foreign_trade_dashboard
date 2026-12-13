@@ -1,0 +1,260 @@
+partner_code,ksh_code,name_hu,kind
+TOTAL,K27A004_TOTAL,Mindösszesen Feladó/rendeltetési ország,total
+AD,K27_AD,Andorra,country
+AE,K27_AE,Arab Emírségek,country
+AF,K27_AF,Afganisztán,country
+AG,K27_AG,Antigua és Barbuda,country
+AI,K27_AI,Anguilla,country
+AL,K27_AL,Albánia,country
+AM,K27_AM,Örményország,country
+AN,K27_AN,Holland Antillák,obsolete
+AO,K27_AO,Angola,country
+AQ,K27_AQ,Antarktisz,country
+AR,K27_AR,Argentína,country
+AS,K27_AS,Amerikai Szamoa,country
+AT,K27_AT,Ausztria,country
+AU,K27_AU,Ausztrália,country
+AW,K27_AW,Aruba,country
+AZ,K27_AZ,Azerbajdzsán,country
+BA,K27_BA,Bosznia-Hercegovina,country
+BB,K27_BB,Barbados,country
+BD,K27_BD,Banglades,country
+BE,K27_BE,Belgium,country
+BF,K27_BF,Burkina Faso,country
+BG,K27_BG,Bulgária,country
+BH,K27_BH,Bahrein,country
+BI,K27_BI,Burundi,country
+BJ,K27_BJ,Benin,country
+BL,K27_BL,Saint-Barthélemy,country
+BM,K27_BM,Bermuda,country
+BN,K27_BN,Brunei,country
+BO,K27_BO,Bolívia,country
+BQ,K27_BQ,"Bonaire, Sint Eustatius és Saba",country
+BR,K27_BR,Brazília,country
+BS,K27_BS,Bahama-szigetek,country
+BT,K27_BT,Bhután,country
+BV,K27_BV,Bouvet-sziget,country
+BW,K27_BW,Botswana,country
+BY,K27_BY,Fehéroroszország,country
+BZ,K27_BZ,Belize,country
+CA,K27_CA,Kanada,country
+CC,K27_CC,Kókusz (Keeling)-szigetek,country
+CD,K27_CD,Kongói Demokratikus Közt.,country
+CF,K27_CF,Közép-afrikai Köztársaság,country
+CG,K27_CG,Kongó,country
+CH,K27_CH,Svájc,country
+CI,K27_CI,Elefántcsontpart,country
+CK,K27_CK,Cook-szigetek,country
+CL,K27_CL,Chile,country
+CM,K27_CM,Kamerun,country
+CN,K27_CN,Kína,country
+CO,K27_CO,Kolumbia,country
+CR,K27_CR,Costa Rica,country
+CU,K27_CU,Kuba,country
+CV,K27_CV,Zöld-foki Köztársaság,country
+CW,K27_CW,Curacao,country
+CX,K27_CX,Karácsony-sziget,country
+CY,K27_CY,Ciprus,country
+CZ,K27_CZ,Csehország,country
+DE,K27_DE,Németország,country
+DJ,K27_DJ,Dzsibuti,country
+DK,K27_DK,Dánia,country
+DM,K27_DM,Dominikai Közösség,country
+DO,K27_DO,Dominikai Köztársaság,country
+DZ,K27_DZ,Algéria,country
+EC,K27_EC,Ecuador,country
+EE,K27_EE,Észtország,country
+EG,K27_EG,Egyiptom,country
+EH,K27_EH,Nyugat-Szahara,country
+ER,K27_ER,Eritrea,country
+ES,K27_ES,Spanyolország,country
+ET,K27_ET,Etiópia,country
+EU,K27_EU,Európai Unió,aggregate
+FI,K27_FI,Finnország,country
+FJ,K27_FJ,Fidzsi-szigetek,country
+FK,K27_FK,Falkland-szigetek,country
+FM,K27_FM,Mikronézia,country
+FO,K27_FO,Feröer,country
+FR,K27_FR,Franciaország,country
+GA,K27_GA,Gabon,country
+GB,K27_GB,Egyesült Királyság,country
+GD,K27_GD,Grenada,country
+GE,K27_GE,Grúzia,country
+GF,K27_GF,Francia Guyana,country
+GH,K27_GH,Ghána,country
+GI,K27_GI,Gibraltár,country
+GL,K27_GL,Grönland,country
+GM,K27_GM,Gambia,country
+GN,K27_GN,Guinea,country
+GQ,K27_GQ,Egyenlítői-Guinea,country
+GR,K27_GR,Görögország,country
+GS,K27_GS,Déli-Georgia és Déli-Sandwich-szigetek,country
+GT,K27_GT,Guatemala,country
+GU,K27_GU,Guam,country
+GW,K27_GW,Bissau-Guinea,country
+GY,K27_GY,Guyana,country
+HK,K27_HK,Hongkong,country
+HM,K27_HM,Heard és McDonald-szigetek,country
+HN,K27_HN,Honduras,country
+HR,K27_HR,Horvátország,country
+HT,K27_HT,Haiti,country
+HU,K27_HU,Magyarország,domestic
+ID,K27_ID,Indonézia,country
+IE,K27_IE,Írország,country
+IL,K27_IL,Izrael,country
+IN,K27_IN,India,country
+IO,K27_IO,Brit Indiai-óceáni terület,country
+IQ,K27_IQ,Irak,country
+IR,K27_IR,Irán,country
+IS,K27_IS,Izland,country
+IT,K27_IT,Olaszország,country
+JM,K27_JM,Jamaica,country
+JO,K27_JO,Jordánia,country
+JP,K27_JP,Japán,country
+KE,K27_KE,Kenya,country
+KG,K27_KG,Kirgizisztán,country
+KH,K27_KH,Kambodzsa,country
+KI,K27_KI,Kiribati,country
+KM,K27_KM,Comore-szigetek,country
+KN,K27_KN,Saint Kitts és Nevis,country
+KP,K27_KP,Koreai Népi Demokratikus Közt.,country
+KR,K27_KR,Koreai Köztársaság,country
+KW,K27_KW,Kuvait,country
+KY,K27_KY,Kajmán-szigetek,country
+KZ,K27_KZ,Kazahsztán,country
+LA,K27_LA,Laosz,country
+LB,K27_LB,Libanon,country
+LC,K27_LC,Saint Lucia,country
+LI,K27_LI,Liechtenstein,country
+LK,K27_LK,Srí Lanka,country
+LR,K27_LR,Libéria,country
+LS,K27_LS,Lesotho,country
+LT,K27_LT,Litvánia,country
+LU,K27_LU,Luxemburg,country
+LV,K27_LV,Lettország,country
+LY,K27_LY,Líbia,country
+MA,K27_MA,Marokkó,country
+MD,K27_MD,Moldova,country
+ME,K27_ME,Montenegró,country
+MG,K27_MG,Madagaszkár,country
+MH,K27_MH,Marshall-szigetek,country
+MK,K27_MK,Észak-Macedónia,country
+ML,K27_ML,Mali,country
+MM,K27_MM,Mianmar,country
+MN,K27_MN,Mongólia,country
+MO,K27_MO,Makao,country
+MP,K27_MP,Északi-Mariana-szigetek,country
+MQ,K27_MQ,Martinique,country
+MR,K27_MR,Mauritánia,country
+MS,K27_MS,Montserrat,country
+MT,K27_MT,Málta,country
+MU,K27_MU,Mauritius,country
+MV,K27_MV,Maldív-szigetek,country
+MW,K27_MW,Malawi,country
+MX,K27_MX,Mexikó,country
+MY,K27_MY,Malajzia,country
+MZ,K27_MZ,Mozambik,country
+NA,K27_NA,Namíbia,country
+NC,K27_NC,Új-Kaledónia,country
+NE,K27_NE,Niger,country
+NF,K27_NF,Norfolk-sziget,country
+NG,K27_NG,Nigéria,country
+NI,K27_NI,Nicaragua,country
+NL,K27_NL,Hollandia,country
+NO,K27_NO,Norvégia,country
+NP,K27_NP,Nepál,country
+NR,K27_NR,Nauru,country
+NU,K27_NU,Niue,country
+NZ,K27_NZ,Új-Zéland,country
+OM,K27_OM,Omán,country
+PA,K27_PA,Panama,country
+PE,K27_PE,Peru,country
+PF,K27_PF,Francia Polinézia,country
+PG,K27_PG,Pápua Új-Guinea,country
+PH,K27_PH,Fülöp-szigetek,country
+PK,K27_PK,Pakisztán,country
+PL,K27_PL,Lengyelország,country
+PM,K27_PM,Saint-Pierre és Miquelon,country
+PN,K27_PN,Pitcairn-szigetek,country
+PS,K27_PS,Palesztin Nemzeti Hatóság,country
+PT,K27_PT,Portugália,country
+PW,K27_PW,Palau,country
+PY,K27_PY,Paraguay,country
+QA,K27_QA,Katar,country
+QP,K27_QP,Nyílt tenger,special
+QQ,K27_QQ,Hajó/repülő ellátm. (I/E),special
+QR,K27_QR,Hajó/repülő ellátm. (Intrast.),special
+QS,K27_QS,Hajó/repülő ellátm. (Extrast.),special
+QU,K27_QU,Nem besorolható (I/E),special
+QV,K27_QV,Nem besorolható (INTRA),special
+QW,K27_QW,Nem besorolható (EXTRA),special
+QX,K27_QX,"Nem besorolt, kereskedelmi vagy hadi adatvédelmi okból (I/E)",special
+QY,K27_QY,"Nem besorolt, kereskedelmi vagy hadi adatvédelmi okból (Intrastat)",special
+QZ,K27_QZ,"Nem besorolt, kereskedelmi vagy hadi adatvédelmi okból (Extrastat)",special
+RE,K27_RE,Réunion,country
+RO,K27_RO,Románia,country
+RU,K27_RU,Oroszország,country
+RW,K27_RW,Ruanda,country
+SA,K27_SA,Szaúd-Arábia,country
+SB,K27_SB,Salamon-szigetek,country
+SC,K27_SC,Seychelle-szigetek,country
+SD,K27_SD,Szudán,country
+SE,K27_SE,Svédország,country
+SG,K27_SG,Szingapúr,country
+SH,K27_SH,Szent Ilona,country
+SI,K27_SI,Szlovénia,country
+SK,K27_SK,Szlovákia,country
+SL,K27_SL,Sierra Leone,country
+SM,K27_SM,San Marino,country
+SN,K27_SN,Szenegál,country
+SO,K27_SO,Szomália,country
+SR,K27_SR,Suriname,country
+SS,K27_SS,Dél-Szudán,country
+ST,K27_ST,Săo Tomé és Príncipe,country
+SV,K27_SV,Salvador,country
+SX,K27_SX,Sint-Martin (holland rész),country
+SY,K27_SY,Szíria,country
+SZ,K27_SZ,Szváziföld,country
+TC,K27_TC,Turks- és Caicos-szigetek,country
+TD,K27_TD,Csád,country
+TF,K27_TF,Francia déli területek,country
+TG,K27_TG,Togo,country
+TH,K27_TH,Thaiföld,country
+TJ,K27_TJ,Tádzsikisztán,country
+TK,K27_TK,Tokelau-szigetek,country
+TL,K27_TL,Kelet-Timor,country
+TM,K27_TM,Türkmenisztán,country
+TN,K27_TN,Tunézia,country
+TO,K27_TO,Tonga,country
+TR,K27_TR,Törökország,country
+TT,K27_TT,Trinidad és Tobago,country
+TV,K27_TV,Tuvalu,country
+TW,K27_TW,Tajvan,country
+TZ,K27_TZ,Tanzánia,country
+UA,K27_UA,Ukrajna,country
+UG,K27_UG,Uganda,country
+UM,K27_UM,Amerikai Csendes-óceáni-szigetek,country
+US,K27_US,Egyesült Államok,country
+UY,K27_UY,Uruguay,country
+UZ,K27_UZ,Üzbegisztán,country
+VA,K27_VA,Vatikán,country
+VC,K27_VC,Saint Vincent,country
+VE,K27_VE,Venezuela,country
+VG,K27_VG,Brit Virgin-szigetek,country
+VI,K27_VI,Amerikai Virgin-szigetek,country
+VN,K27_VN,Vietnam,country
+VU,K27_VU,Vanuatu,country
+WF,K27_WF,Wallis és Futuna,country
+WS,K27_WS,Szamoa,country
+XC,K27_XC,Ceuta,country
+XK,K27_XK,Koszovó,country
+XL,K27_XL,Melilla,country
+XS,K27_XS,Szerbia,country
+XX,K27_XX,Besorolhatatlan,special
+YE,K27_YE,Jemen,country
+YT,K27_YT,Mayotte,country
+YU,K27_YU,Szerbia és Montenegro,obsolete
+ZA,K27_ZA,Dél-Afrika,country
+ZM,K27_ZM,Zambia,country
+ZR,K27_ZR,Zaire,obsolete
+ZW,K27_ZW,Zimbabwe,country

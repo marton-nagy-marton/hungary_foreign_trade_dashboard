@@ -1,0 +1,39 @@
+{
+  "dataset_id": "mnb_eur_huf",
+  "source_cubes": [],
+  "coverage_start": "2010-01-04",
+  "coverage_end": "2026-12-11",
+  "latest_period": "2026-12-11",
+  "latest_complete_period": {
+    "M": "2026-12",
+    "Q": null,
+    "Y": null
+  },
+  "provisional_periods": [],
+  "fetched_at": "2026-12-13T00:01:12+01:00",
+  "last_success_at": "2026-12-13T00:01:12+01:00",
+  "last_attempt_at": "2026-12-13T00:01:12+01:00",
+  "expected_next_period": null,
+  "expected_window": null,
+  "revision_window": "append-only; full re-pull monthly",
+  "row_count": 4240,
+  "content_hash": "028ba03022159d52a973988cc1b61071fabaeb065659563c6d249765959002a3",
+  "schema_version": 1,
+  "mapping_version": 1,
+  "status": "ok",
+  "last_error": null,
+  "commit_sha": null,
+  "unknown_members": [],
+  "validation": {
+    "fixings": 4240,
+    "weekday_gaps_holidays": 1,
+    "longest_calendar_gap_days": 4,
+    "rows": 4240,
+    "period_count": 4240,
+    "period_first": "2010-01-04",
+    "period_last": "2026-12-11",
+    "eur_huf_min": 261.6,
+    "eur_huf_max": 432.94
+  },
+  "missed_release": null
+}

@@ -1,0 +1,609 @@
+{
+  "generated": "2026-12-13T17:37:08+01:00",
+  "segments": [
+    {
+      "cube": "KA0110",
+      "months": [
+        "2010-01",
+        "2014-12"
+      ]
+    },
+    {
+      "cube": "KA0120",
+      "months": [
+        "2015-01",
+        "2021-12"
+      ]
+    },
+    {
+      "cube": "KA0130",
+      "months": [
+        "2022-01",
+        "latest"
+      ]
+    }
+  ],
+  "history_rows": 1297157,
+  "history_partners": 235,
+  "history_products": 98,
+  "segment_validation": {
+    "kn_chain_segments": {
+      "KA0110": {
+        "max_rel_diff_partner_chapter_sum_vs_total": 0.0,
+        "max_rel_diff_partner_total_sum_vs_total": 0.0,
+        "max_rel_diff_chapter_total_sum_vs_total": 0.0,
+        "total_rows": 120
+      },
+      "KA0120": {
+        "max_rel_diff_partner_chapter_sum_vs_total": 0.0,
+        "max_rel_diff_partner_total_sum_vs_total": 0.0,
+        "max_rel_diff_chapter_total_sum_vs_total": 0.0,
+        "total_rows": 168
+      }
+    }
+  },
+  "unknown_members": [],
+  "comparisons": [
+    {
+      "label": "KA0120 vs KA0110 2015 total",
+      "keys": 24,
+      "total_new_eur": 172325090241.0,
+      "total_old_eur": 172325090241.0,
+      "total_rel_diff": 0.0,
+      "max_abs_rel_diff": 0.0,
+      "median_abs_rel_diff": 0.0,
+      "keys_only_new": 0,
+      "keys_only_old": 0,
+      "worst": [
+        {
+          "month": "201501",
+          "flow": "1",
+          "value_new": 6032280175.0,
+          "value_old": 6032280175.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201501",
+          "flow": "2",
+          "value_new": 6754520287.0,
+          "value_old": 6754520287.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201502",
+          "flow": "1",
+          "value_new": 6292871589.0,
+          "value_old": 6292871589.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201502",
+          "flow": "2",
+          "value_new": 7184945763.0,
+          "value_old": 7184945763.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201503",
+          "flow": "1",
+          "value_new": 7261650172.0,
+          "value_old": 7261650172.0,
+          "diff": 0.0,
+          "rel": 0.0
+        }
+      ]
+    },
+    {
+      "label": "KA0120 vs KA0110 2015 KN2",
+      "keys": 2328,
+      "total_new_eur": 172325090241.0,
+      "total_old_eur": 172325090241.0,
+      "total_rel_diff": 0.0,
+      "max_abs_rel_diff": 0.0,
+      "median_abs_rel_diff": 0.0,
+      "keys_only_new": 0,
+      "keys_only_old": 0,
+      "worst": [
+        {
+          "month": "201501",
+          "flow": "1",
+          "product": "01",
+          "value_new": 14685218.0,
+          "value_old": 14685218.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201501",
+          "flow": "1",
+          "product": "02",
+          "value_new": 27688352.0,
+          "value_old": 27688352.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201501",
+          "flow": "1",
+          "product": "03",
+          "value_new": 3591458.0,
+          "value_old": 3591458.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201501",
+          "flow": "1",
+          "product": "04",
+          "value_new": 29921411.0,
+          "value_old": 29921411.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201501",
+          "flow": "1",
+          "product": "05",
+          "value_new": 3538455.0,
+          "value_old": 3538455.0,
+          "diff": 0.0,
+          "rel": 0.0
+        }
+      ]
+    },
+    {
+      "label": "KA0120 vs KA0110 2015 partner",
+      "keys": 6144,
+      "total_new_eur": 172325090241.0,
+      "total_old_eur": 172325090241.0,
+      "total_rel_diff": 0.0,
+      "max_abs_rel_diff": 0.0,
+      "median_abs_rel_diff": 0.0,
+      "keys_only_new": 0,
+      "keys_only_old": 0,
+      "worst": [
+        {
+          "month": "201501",
+          "flow": "1",
+          "partner": "AE",
+          "value_new": 290436.0,
+          "value_old": 290436.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201509",
+          "flow": "1",
+          "partner": "CA",
+          "value_new": 10377739.0,
+          "value_old": 10377739.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201509",
+          "flow": "1",
+          "partner": "CD",
+          "value_new": 1943.0,
+          "value_old": 1943.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201509",
+          "flow": "1",
+          "partner": "CG",
+          "value_new": 46464.0,
+          "value_old": 46464.0,
+          "diff": 0.0,
+          "rel": 0.0
+        },
+        {
+          "month": "201509",
+          "flow": "1",
+          "partner": "CH",
+          "value_new": 48849011.0,
+          "value_old": 48849011.0,
+          "diff": 0.0,
+          "rel": 0.0
+        }
+      ]
+    },
+    {
+      "label": "KA0130 vs KA0120 2022-2025 total",
+      "keys": 86,
+      "total_new_eur": 1034939803311.0,
+      "total_old_eur": 1028398543784.0,
+      "total_rel_diff": 0.0063606269831260045,
+      "max_abs_rel_diff": 0.038890032157540666,
+      "median_abs_rel_diff": 0.0058042822511237355,
+      "keys_only_new": 0,
+      "keys_only_old": 0,
+      "worst": [
+        {
+          "month": "202506",
+          "flow": "1",
+          "value_new": 11649286715.0,
+          "value_old": 11213204819.0,
+          "diff": 436081896.0,
+          "rel": 0.038890032157540666
+        },
+        {
+          "month": "202507",
+          "flow": "1",
+          "value_new": 11829616440.0,
+          "value_old": 11456831492.0,
+          "diff": 372784948.0,
+          "rel": 0.03253822387632268
+        },
+        {
+          "month": "202505",
+          "flow": "1",
+          "value_new": 12070241273.0,
+          "value_old": 11713002280.0,
+          "diff": 357238993.0,
+          "rel": 0.030499353151325435
+        },
+        {
+          "month": "202504",
+          "flow": "1",
+          "value_new": 11300915623.0,
+          "value_old": 10967785511.0,
+          "diff": 333130112.0,
+          "rel": 0.03037350718300348
+        },
+        {
+          "month": "202503",
+          "flow": "1",
+          "value_new": 11911533385.0,
+          "value_old": 11570448933.0,
+          "diff": 341084452.0,
+          "rel": 0.02947892981293019
+        }
+      ]
+    },
+    {
+      "label": "KA0130 vs KA0120 2022-2025 KN2",
+      "keys": 8342,
+      "total_new_eur": 1034939803675.0,
+      "total_old_eur": 1028398543794.0,
+      "total_rel_diff": 0.0063606273272886794,
+      "max_abs_rel_diff": 4.594303944174017,
+      "median_abs_rel_diff": 0.03158946552930817,
+      "keys_only_new": 0,
+      "keys_only_old": 0,
+      "worst": [
+        {
+          "month": "202501",
+          "flow": "1",
+          "product": "97",
+          "value_new": 1834238.0,
+          "value_old": 327876.0,
+          "diff": 1506362.0,
+          "rel": 4.594303944174017
+        },
+        {
+          "month": "202401",
+          "flow": "2",
+          "product": "89",
+          "value_new": 401366.0,
+          "value_old": 104972.0,
+          "diff": 296394.0,
+          "rel": 2.823552947452654
+        },
+        {
+          "month": "202505",
+          "flow": "1",
+          "product": "92",
+          "value_new": 986424.0,
+          "value_old": 289073.0,
+          "diff": 697351.0,
+          "rel": 2.4123698858073914
+        },
+        {
+          "month": "202501",
+          "flow": "2",
+          "product": "91",
+          "value_new": 8888588.0,
+          "value_old": 2645451.0,
+          "diff": 6243137.0,
+          "rel": 2.359951856980152
+        },
+        {
+          "month": "202504",
+          "flow": "1",
+          "product": "92",
+          "value_new": 1088172.0,
+          "value_old": 352230.0,
+          "diff": 735942.0,
+          "rel": 2.0893790988842516
+        }
+      ]
+    },
+    {
+      "label": "KA0130 vs KA0120 2022-2025 partner",
+      "keys": 22016,
+      "total_new_eur": 1034939803311.0,
+      "total_old_eur": 1028398543787.0,
+      "total_rel_diff": 0.006360626980190292,
+      "max_abs_rel_diff": 2715.64,
+      "median_abs_rel_diff": 0.0006380146702362829,
+      "keys_only_new": 250,
+      "keys_only_old": 5,
+      "worst": [
+        {
+          "month": "202503",
+          "flow": "1",
+          "partner": "SR",
+          "value_new": 67916.0,
+          "value_old": 25.0,
+          "diff": 67891.0,
+          "rel": 2715.64
+        },
+        {
+          "month": "202505",
+          "flow": "2",
+          "partner": "QW",
+          "value_new": 35985.0,
+          "value_old": 139.0,
+          "diff": 35846.0,
+          "rel": 257.8848920863309
+        },
+        {
+          "month": "202405",
+          "flow": "1",
+          "partner": "KG",
+          "value_new": 755.0,
+          "value_old": 3.0,
+          "diff": 752.0,
+          "rel": 250.66666666666666
+        },
+        {
+          "month": "202201",
+          "flow": "1",
+          "partner": "VU",
+          "value_new": 19686.0,
+          "value_old": 88.0,
+          "diff": 19598.0,
+          "rel": 222.70454545454547
+        },
+        {
+          "month": "202507",
+          "flow": "1",
+          "partner": "DO",
+          "value_new": 166.0,
+          "value_old": 1.0,
+          "diff": 165.0,
+          "rel": 165.0
+        }
+      ]
+    },
+    {
+      "label": "KSH chain vs COMEXT 2010-2021 total",
+      "keys": 288,
+      "total_new_eur": 2163391436907.0,
+      "total_old_eur": 2198031825782.0,
+      "total_rel_diff": -0.015759730349980666,
+      "max_abs_rel_diff": 0.055843097718615876,
+      "median_abs_rel_diff": 0.015241884691965624,
+      "keys_only_new": 0,
+      "keys_only_old": 0,
+      "worst": [
+        {
+          "month": "201807",
+          "flow": "1",
+          "value_new": 8113280445.0,
+          "value_old": 8593148475.0,
+          "diff": -479868030.0,
+          "rel": -0.055843097718615876
+        },
+        {
+          "month": "201803",
+          "flow": "1",
+          "value_new": 8523321980.0,
+          "value_old": 8977619664.0,
+          "diff": -454297684.0,
+          "rel": -0.05060335601225354
+        },
+        {
+          "month": "202108",
+          "flow": "1",
+          "value_new": 9081053291.0,
+          "value_old": 9557046496.0,
+          "diff": -475993205.0,
+          "rel": -0.049805471303212966
+        },
+        {
+          "month": "202112",
+          "flow": "1",
+          "value_new": 10338739974.0,
+          "value_old": 10877053359.0,
+          "diff": -538313385.0,
+          "rel": -0.04949073680461293
+        },
+        {
+          "month": "201712",
+          "flow": "1",
+          "value_new": 6898502180.0,
+          "value_old": 7243273131.0,
+          "diff": -344770951.0,
+          "rel": -0.04759877817176849
+        }
+      ]
+    },
+    {
+      "label": "KSH chain vs COMEXT 2010-2021 KN2",
+      "keys": 27936,
+      "total_new_eur": 2163391436907.0,
+      "total_old_eur": 2184499536544.0,
+      "total_rel_diff": -0.009662670686757933,
+      "max_abs_rel_diff": 3.9453255235233193,
+      "median_abs_rel_diff": 0.006425202878683543,
+      "keys_only_new": 0,
+      "keys_only_old": 0,
+      "worst": [
+        {
+          "month": "201012",
+          "flow": "1",
+          "product": "99",
+          "value_new": 28390194.0,
+          "value_old": 5740814.0,
+          "diff": 22649380.0,
+          "rel": 3.9453255235233193
+        },
+        {
+          "month": "201604",
+          "flow": "2",
+          "product": "50",
+          "value_new": 17728.0,
+          "value_old": 4026.0,
+          "diff": 13702.0,
+          "rel": 3.403378042722305
+        },
+        {
+          "month": "201009",
+          "flow": "1",
+          "product": "99",
+          "value_new": 34429419.0,
+          "value_old": 7960908.0,
+          "diff": 26468511.0,
+          "rel": 3.324810561810286
+        },
+        {
+          "month": "201406",
+          "flow": "1",
+          "product": "99",
+          "value_new": 42582607.0,
+          "value_old": 10029872.0,
+          "diff": 32552735.0,
+          "rel": 3.245578308476918
+        },
+        {
+          "month": "201011",
+          "flow": "1",
+          "product": "99",
+          "value_new": 28562730.0,
+          "value_old": 6767919.0,
+          "diff": 21794811.0,
+          "rel": 3.220312033876292
+        }
+      ]
+    },
+    {
+      "label": "KSH chain vs COMEXT 2010-2021 partner",
+      "keys": 46012,
+      "total_new_eur": 2163391436907.0,
+      "total_old_eur": 2198031825782.0,
+      "total_rel_diff": -0.015759730349980666,
+      "max_abs_rel_diff": 451099.1,
+      "median_abs_rel_diff": 0.01819999967213706,
+      "keys_only_new": 1037,
+      "keys_only_old": 2206,
+      "worst": [
+        {
+          "month": "201107",
+          "flow": "1",
+          "partner": "QA",
+          "value_new": 4511001.0,
+          "value_old": 10.0,
+          "diff": 4510991.0,
+          "rel": 451099.1
+        },
+        {
+          "month": "201312",
+          "flow": "1",
+          "partner": "DZ",
+          "value_new": 5118954.0,
+          "value_old": 19.0,
+          "diff": 5118935.0,
+          "rel": 269417.63157894736
+        },
+        {
+          "month": "201407",
+          "flow": "1",
+          "partner": "SC",
+          "value_new": 61191.0,
+          "value_old": 1.0,
+          "diff": 61190.0,
+          "rel": 61190.0
+        },
+        {
+          "month": "202109",
+          "flow": "1",
+          "partner": "KY",
+          "value_new": 105434.0,
+          "value_old": 2.0,
+          "diff": 105432.0,
+          "rel": 52716.0
+        },
+        {
+          "month": "201403",
+          "flow": "1",
+          "partner": "KW",
+          "value_new": 1537982.0,
+          "value_old": 33.0,
+          "diff": 1537949.0,
+          "rel": 46604.51515151515
+        }
+      ]
+    }
+  ],
+  "annual_totals_eur": {
+    "ksh_chain": {
+      "2010-1": 65933667594.0,
+      "2010-2": 71448823776.0,
+      "2011-1": 72916878494.0,
+      "2011-2": 79977573594.0,
+      "2012-1": 73297492428.0,
+      "2012-2": 79952022937.0,
+      "2013-1": 74738823166.0,
+      "2013-2": 81293939352.0,
+      "2014-1": 78231785764.0,
+      "2014-2": 84505983861.0,
+      "2015-1": 81864894005.0,
+      "2015-2": 90460196236.0,
+      "2016-1": 83265375789.0,
+      "2016-2": 92989926963.0,
+      "2017-1": 92602443226.0,
+      "2017-2": 100680034606.0,
+      "2018-1": 99334658063.0,
+      "2018-2": 104854606646.0,
+      "2019-1": 104760999871.0,
+      "2019-2": 109094622877.0,
+      "2020-1": 99367768793.0,
+      "2020-2": 104986079491.0,
+      "2021-1": 117604841843.0,
+      "2021-2": 119227997532.0
+    },
+    "comext": {
+      "2010-1": 66788355909.0,
+      "2010-2": 72387588408.0,
+      "2011-1": 73842050405.0,
+      "2011-2": 81144096527.0,
+      "2012-1": 74451077065.0,
+      "2012-2": 80957763974.0,
+      "2013-1": 75887350818.0,
+      "2013-2": 81299263233.0,
+      "2014-1": 79820423148.0,
+      "2014-2": 83643161618.0,
+      "2015-1": 83858447396.0,
+      "2015-2": 89157448199.0,
+      "2016-1": 85637385196.0,
+      "2016-2": 92393689930.0,
+      "2017-1": 96242858529.0,
+      "2017-2": 100972829961.0,
+      "2018-1": 103361705493.0,
+      "2018-2": 106133587649.0,
+      "2019-1": 108566276296.0,
+      "2019-2": 110856888539.0,
+      "2020-1": 102421135111.0,
+      "2020-2": 105724595631.0,
+      "2021-1": 122277659423.0,
+      "2021-2": 120206187324.0
+    }
+  }
+}

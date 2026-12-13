@@ -1,0 +1,762 @@
+# =============================================================================
+# Data update pipeline — KSH Statinfo migration
+# Design: ~/workspace/ksh-statinfo/notes/trade_dashboard_design_plan.md §3.3/§3.6
+#         + findings §5.2 (independent jobs/commits) / §5.7 (failure isolation)
+#
+# Shape of the pipeline (free-plan friendly):
+#   1. `gate` job — ALWAYS runs on weekday cron, stdlib-only Python, no
+#      dependency install. It applies per-dataset date-window gating from the
+#      vintage records (data/vintage/<dataset_id>.json) and only calls the
+#      network probe for datasets that are inside their Statinfo window, past
+#      it (late release), or on the Monday light check. On a no-op weekday it
+#      makes zero network requests and exits in seconds: 1 short job total,
+#      NOT one job per dataset.
+#   2. `update` job — dynamic matrix, one leg per dataset the gate flagged.
+#      Only these legs pay for checkout + uv sync (kshstatinfo from PyPI via
+#      uv.lock). Legs are failure-isolated (fail-fast: false), serialised per
+#      dataset (concurrency group), capped at 3 parallel (Statinfo politeness
+#      + push contention), and each commits ONLY its own parquet + vintage
+#      record with a fetch-rebase-retry push.
+#   3. `alert-missed` job — runs after the update legs, re-checks the
+#      committed vintage record, and opens ONE deduped GitHub issue per
+#      dataset+expected period whose window closed with no new period.
+#   Missed-release lifecycle: the state persists in
+#   data/vintage/<id>.json (`missed_release`, written by
+#   scripts/update_dataset.py); the gate retries such datasets on EVERY
+#   run (window/cadence/Monday-only rules never skip them) until the
+#   period lands, then the successful leg auto-closes the issue with
+#   the obtained period + date. Only this dataset's own labelled,
+#   period-matching issues are closed; a manually closed issue is not
+#   reopened while the same miss persists only if it is still open --
+#   dedup checks open issues, so manual close + still-missing data
+#   reopens a fresh issue next run (deliberate: the miss is real).
+#   A failed update leg likewise opens/updates a deduped issue; a successful
+#   leg closes its dataset's open failure (and, if caught up, missed) issues.
+#   The dashboard keeps serving the last good parquet throughout.
+#
+# Scheduling / DST:
+#   Cron is UTC-only and DST-blind. `15 8 * * 1-5` UTC = 09:15 CET / 10:15 CEST,
+#   i.e. 45 min (winter) to 105 min (summer) after KSH's 08:30 Europe/Budapest
+#   first release — always after it, year-round. Statinfo detailed cubes land
+#   days after first release anyway (D11: first releases are ignored; gates
+#   open at Statinfo windows only, e.g. goods t+38, not t+28).
+#   MNB fixing is 11:00 Budapest, after this run, so the FX file lags one
+#   business day. That is fine: it only feeds GDP conversion / provisional
+#   averages, and the GDP update fetches any rates it needs itself.
+#   GitHub may delay/drop scheduled runs under load; all windows are
+#   multi-day and the probe keeps retrying past window end, so a dropped
+#   run self-heals next weekday.
+#
+# Gate windows (calendar days after period end; plan §3.3 table):
+#   goods_monthly          monthly   t+38..42   revision re-pull Aug, Oct
+#   price_goods_ke         monthly   t+38..42   revision re-pull Aug, Oct
+#   services_quarterly     quarterly t+63..66   revision re-pull Feb, Sep
+#   services_annual_cross  annual    Sep..Oct (probe Mondays only, weekly)
+#   price_services_sg      quarterly t+78..93   revision re-pull late Mar
+#   gdp_quarterly          quarterly t+60..70   revision re-pull end Sep
+#   (GDP source is STADAT 21.2.1.3, detailed/second-estimate vintage:
+#   2026 second estimates landed t+63/t+63/t+62, so probe from t+60
+#   and count as missed after t+70. Switched 2026-12-13 from Statinfo
+#   GPK105 sector accounts, which load ~t+93. Windows calibrated to
+#   actual 2026 release dates: notes/ksh_release_dates_2026.md.)
+#   mnb_eur_huf            daily fixing; see MNB_CADENCE below
+#   Plus, for every dataset: Monday light probe (unscheduled corrections)
+#   and a first-Monday-of-month full re-pull (back-revisions; KSH does not
+#   version Statinfo, so this is the only reliable capture). Revision
+#   re-pulls fire once per season, in the second half of the revision month
+#   (a re-pull on the 1st could precede the revision landing); the monthly
+#   full re-pull is the backstop if a revision lands after the trigger.
+#
+# MNB_CADENCE deviation from plan §3.3 ("appended every run"): a daily MNB
+# leg would pay a full uv sync + commit every weekday (~2-3 billed min/day)
+# for an FX series whose only consumers are quarterly GDP conversion and
+# provisional averages. Default is therefore weekly (Monday, plus any day
+# the GDP leg runs, plus first-Monday full). Set MNB_CADENCE: daily to
+# restore the plan's every-run behaviour — one-line change, nothing else.
+#
+# -----------------------------------------------------------------------------
+# ASSUMED SCRIPT INTERFACE — scripts/update_dataset.py (data agent building it;
+# this workflow must not be merged/enabled before that script + the vintage
+# records + kshstatinfo in pyproject/uv.lock exist, or the gate fails loudly):
+#
+#   Probe (called by the gate job with the runner's bare python3):
+#     python3 scripts/update_dataset.py --dataset <id> --probe
+#     * STDLIB ONLY on this path: no pandas/kshstatinfo imports at module
+#       level (lazy-import heavy deps inside --update). Reads only
+#       data/vintage/<id>.json; at most ~2 HTTP requests (one Statinfo
+#       latest-period/fingerprint check, or one MNB SOAP call); self-imposed
+#       timeout <= 60 s, <= 2 retries. The gate only calls it in-window /
+#       past-window / Mondays, so it need not re-implement date gating —
+#       but it MUST answer "is there anything new/revised vs the vintage
+#       record?" for the candidate period.
+#     * stdout: exactly one JSON object on the last line:
+#         {"dataset": "<id>", "action": "skip"|"update", "reason": "...",
+#          "latest_period": "2026-10"|"2026Q3"|"2025"|"2026-12-11"|null,
+#          "expected_period": <same formats>|null, "changed": true|false}
+#       Human logs, if any, go to stderr.
+#     * exit 0 = probe succeeded (skip or update). Non-zero / timeout /
+#       unparseable output = probe error; the gate then schedules an update
+#       leg anyway (reason "probe-error") so the failure surfaces loudly in
+#       that dataset's own job + issue instead of silently skipping a release.
+#
+#   Update (called by update legs after uv sync):
+#     uv run --no-sync python scripts/update_dataset.py \
+#         --dataset <id> --update --mode incremental|revision|full \
+#         --summary-file <path>
+#     * incremental = fetch candidate new period + trailing revision window
+#       (goods: trailing 6 months); revision = revision-season re-pull scope
+#       (goods Aug: previous year, Oct: H1; etc. — script decides by date);
+#       full = full re-pull of the live segment (goods: KA0130 2022-;
+#       KA0110/KA0120 chained history is static and kept, re-chained
+#       only at bootstrap). Script may widen scope by date; mode is a floor.
+#     * Validates BEFORE writing (totals vs breakdowns, period continuity,
+#       no dup keys, ranges, source column); on any failure exits non-zero
+#       and leaves existing files untouched — partial commits impossible.
+#     * Writes ONLY data/<dataset file>.parquet + data/vintage/<id>.json
+#       (atomically, tmp+rename). The workflow fails the leg if any other
+#       tracked/untracked file changed, so derived files (e.g. a headline
+#       parquet) must be added to the gate's FILES table below first.
+#     * Vintage record per findings §5.1; the gate reads: latest_period,
+#       expected_next_period, expected_window {"start","end"} ISO dates
+#       (optional — gate computes the window from its table if absent),
+#       last_success_at (ISO, Europe/Budapest). Period formats: monthly
+#       "YYYY-MM", quarterly "YYYYQn", annual "YYYY", MNB "YYYY-MM-DD".
+#     * --summary-file receives one JSON object:
+#         {"dataset","changed":bool,"latest_period","rows":int,
+#          "mode","reason"}
+#     * gdp_quarterly fetches any MNB rates it needs itself; it must not
+#       depend on mnb_eur_huf_daily.parquet being same-day fresh.
+#     * kshstatinfo comes from PyPI via pyproject.toml + uv.lock
+#       (`uv sync --locked`); the workflow never pip-installs ad hoc.
+# =============================================================================
+
+name: Data update (KSH Statinfo)
+
+"on":
+  schedule:
+    # Weekdays 08:15 UTC = 09:15 CET / 10:15 CEST (see DST note above).
+    - cron: "15 8 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: "Dataset to check/update (all = normal gating)"
+        type: choice
+        default: all
+        options:
+          - all
+          - goods_monthly
+          - services_quarterly
+          - services_annual_cross
+          - price_goods_ke
+          - price_services_sg
+          - gdp_quarterly
+          - mnb_eur_huf
+      force:
+        description: "Force update leg(s), bypassing window + probe"
+        type: boolean
+        default: false
+      mode:
+        description: "Update mode when forcing"
+        type: choice
+        default: incremental
+        options:
+          - incremental
+          - revision
+          - full
+
+permissions:
+  contents: write # per-dataset data commits
+  issues: write # failure / missed-release alerts
+
+env:
+  MNB_CADENCE: weekly # weekly | daily (see header note)
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Gate: stdlib-only date-window gating + cheap probes. No installs.
+  # ---------------------------------------------------------------------------
+  gate:
+    name: Gate (probe)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: data-update-gate
+      cancel-in-progress: false
+    outputs:
+      matrix: ${{ steps.gate.outputs.matrix }}
+      missed: ${{ steps.gate.outputs.missed }}
+      has_updates: ${{ steps.gate.outputs.has_updates }}
+      has_missed: ${{ steps.gate.outputs.has_missed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Date-window gate + probes
+        id: gate
+        env:
+          INPUT_DATASET: ${{ inputs.dataset }}
+          INPUT_FORCE: ${{ inputs.force }}
+          INPUT_MODE: ${{ inputs.mode }}
+        run: |
+          python3 - <<'PY'
+          import calendar
+          import json
+          import os
+          import subprocess
+          import sys
+          from datetime import date, datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          # --- dataset registry: the one place gate windows/files live -------
+          # window = (first, last) lag in calendar days after period end.
+          # revision = list of ((m, d), (m, d)) once-per-season re-pull ranges
+          #            (second half of the revision month; see header).
+          DATASETS = {
+              "goods_monthly": dict(
+                  freq="M", window=(38, 42), timeout=45,
+                  files=["data/goods_monthly.parquet"],
+                  revision=[((8, 15), (8, 31)), ((10, 15), (10, 31))]),
+              "price_goods_ke": dict(
+                  freq="M", window=(38, 42), timeout=20,
+                  files=["data/price_indices_goods.parquet"],
+                  revision=[((8, 15), (8, 31)), ((10, 15), (10, 31))]),
+              "services_quarterly": dict(
+                  freq="Q", window=(63, 66), timeout=25,
+                  files=["data/services_quarterly.parquet"],
+                  revision=[((2, 15), (2, 28)), ((9, 15), (9, 30))]),
+              "services_annual_cross": dict(
+                  freq="Y", window=None, timeout=25,  # Sep-Oct, Mondays only
+                  files=["data/services_annual_cross.parquet"],
+                  revision=[]),
+              "price_services_sg": dict(
+                  freq="Q", window=(78, 93), timeout=20,
+                  files=["data/price_indices_services.parquet"],
+                  revision=[((3, 25), (4, 15))]),
+              "gdp_quarterly": dict(
+                  freq="Q", window=(60, 70), timeout=20,
+                  files=["data/gdp_quarterly.parquet"],
+                  revision=[((9, 25), (10, 15))]),
+              "mnb_eur_huf": dict(
+                  freq="D", window=None, timeout=10,
+                  files=["data/mnb_eur_huf_daily.parquet"],
+                  revision=[]),
+          }
+          MISSED_GRACE_DAYS = 2  # alert only once window end + grace passed
+
+          # GATE_TODAY (YYYY-MM-DD) overrides "today" — for local testing and
+          # dispatch dry-runs of the gating logic; unset in normal operation.
+          if os.environ.get("GATE_TODAY"):
+              today = date.fromisoformat(os.environ["GATE_TODAY"])
+          else:
+              today = datetime.now(ZoneInfo("Europe/Budapest")).date()
+          monday = today.weekday() == 0
+          first_monday = monday and today.day <= 7
+          only = os.environ.get("INPUT_DATASET") or "all"
+          force = os.environ.get("INPUT_FORCE") == "true"
+          force_mode = os.environ.get("INPUT_MODE") or "incremental"
+          mnb_cadence = os.environ.get("MNB_CADENCE", "weekly")
+
+          if not os.path.isfile("scripts/update_dataset.py"):
+              print("::error::scripts/update_dataset.py not found — the data "
+                    "pipeline script must land before this workflow is enabled "
+                    "(see workflow header for the assumed CLI).")
+              sys.exit(1)
+
+          def next_period(freq, latest):
+              """(expected_period_str, expected_period_end_date) after latest."""
+              if freq == "M":
+                  y, m = map(int, latest.split("-"))
+                  y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+                  return f"{y:04d}-{m:02d}", date(y, m, calendar.monthrange(y, m)[1])
+              if freq == "Q":
+                  y, q = int(latest[:4]), int(latest[5])
+                  y, q = (y + 1, 1) if q == 4 else (y, q + 1)
+                  end_m = q * 3
+                  return f"{y:04d}Q{q}", date(y, end_m, calendar.monthrange(y, end_m)[1])
+              if freq == "Y":
+                  y = int(latest) + 1
+                  return f"{y:04d}", date(y, 12, 31)
+              raise ValueError(freq)
+
+          def window_for(ds_id, cfg, vintage, expected, period_end):
+              """(window_start, window_end); vintage record wins if present."""
+              ew = (vintage or {}).get("expected_window") or {}
+              if ew.get("start") and ew.get("end"):
+                  try:
+                      return date.fromisoformat(ew["start"]), date.fromisoformat(ew["end"])
+                  except ValueError:
+                      pass
+              if cfg["freq"] == "Y":  # annual cross lands ~Sep of year+1
+                  y = int(expected)
+                  return date(y + 1, 9, 1), date(y + 1, 10, 31)
+              lo, hi = cfg["window"]
+              return period_end + timedelta(days=lo), period_end + timedelta(days=hi)
+
+          def last_success_date(vintage):
+              raw = (vintage or {}).get("last_success_at") or ""
+              try:
+                  return date.fromisoformat(raw[:10])
+              except ValueError:
+                  return None
+
+          def probe(ds_id):
+              """Returns (action, reason, payload). Errors -> ('update', ...)."""
+              try:
+                  proc = subprocess.run(
+                      [sys.executable, "scripts/update_dataset.py",
+                       "--dataset", ds_id, "--probe"],
+                      capture_output=True, text=True, timeout=90)
+              except subprocess.TimeoutExpired:
+                  return "update", "probe-error: timeout after 90s", {}
+              lines = [ln for ln in proc.stdout.strip().splitlines() if ln.strip()]
+              payload = {}
+              if lines:
+                  try:
+                      payload = json.loads(lines[-1])
+                  except json.JSONDecodeError:
+                      payload = {}
+              if proc.returncode != 0 or payload.get("action") not in ("skip", "update"):
+                  tail = (proc.stderr or proc.stdout or "").strip().splitlines()[-3:]
+                  print(f"::warning::{ds_id} probe failed (exit {proc.returncode}): "
+                        + " | ".join(tail))
+                  return "update", f"probe-error: exit {proc.returncode}", payload
+              return payload["action"], payload.get("reason") or "probe", payload
+
+          updates, missed, rows = [], [], []
+
+          def schedule(ds_id, cfg, mode, reason, expected):
+              updates.append({
+                  "dataset": ds_id, "mode": mode, "reason": reason,
+                  "expected_period": expected or "",
+                  "files": cfg["files"] + [f"data/vintage/{ds_id}.json"],
+                  "timeout": cfg["timeout"]})
+              rows.append((ds_id, f"UPDATE ({mode})", reason))
+
+          for ds_id, cfg in DATASETS.items():
+              if only != "all" and ds_id != only:
+                  rows.append((ds_id, "skip", "not selected"))
+                  continue
+              vpath = f"data/vintage/{ds_id}.json"
+              vintage = None
+              if os.path.isfile(vpath):
+                  try:
+                      with open(vpath, encoding="utf-8") as fh:
+                          vintage = json.load(fh)
+                  except (OSError, json.JSONDecodeError) as exc:
+                      print(f"::warning::{vpath} unreadable ({exc}); treating as bootstrap")
+              latest = (vintage or {}).get("latest_period")
+              last_ok = last_success_date(vintage)
+              # Persisted missed-release state (vintage JSON): such a
+              # dataset is probed/retried on EVERY run -- window,
+              # cadence and Monday-only rules never skip it -- until
+              # the expected period lands and the state clears.
+              missed_state = (vintage or {}).get("missed_release") or None
+
+              if force:
+                  schedule(ds_id, cfg, force_mode, "forced via workflow_dispatch",
+                           (vintage or {}).get("expected_next_period"))
+                  continue
+              if not latest:
+                  schedule(ds_id, cfg, "full", "bootstrap: no vintage record", None)
+                  continue
+
+              # --- MNB FX: cadence-driven, no Statinfo window ----------------
+              if cfg["freq"] == "D":
+                  try:
+                      latest_d = date.fromisoformat(str(latest)[:10])
+                  except ValueError:
+                      latest_d = None
+                  if latest_d and (today - latest_d).days > 7:
+                      # expected_period must be non-empty: the alert
+                      # re-check keys off it, and "" meant MNB could
+                      # never alert (audit M9).  The threshold date
+                      # (latest + 7d) doubles as the expected period.
+                      missed.append({"dataset": ds_id,
+                                     "expected_period": (latest_d + timedelta(days=7)).isoformat(),
+                                     "latest_period": str(latest),
+                                     "window_end": (latest_d + timedelta(days=7)).isoformat()})
+                  if missed_state:
+                      schedule(ds_id, cfg, "incremental",
+                               "missed-release retry (persisted state)", None)
+                  elif first_monday and last_ok != today:
+                      schedule(ds_id, cfg, "full", "first-Monday full re-pull", None)
+                  elif mnb_cadence == "daily" or monday:
+                      schedule(ds_id, cfg, "incremental",
+                               f"MNB cadence={mnb_cadence}", None)
+                  else:
+                      rows.append((ds_id, "skip",
+                                   f"MNB cadence=weekly, latest fixing {latest}"))
+                  continue
+
+              expected, period_end = next_period(cfg["freq"], str(latest))
+              expected = (vintage or {}).get("expected_next_period") or expected
+              if missed_state and missed_state.get("expected_period") != expected:
+                  # Stale state from an earlier episode (that period
+                  # landed / vintage advanced): it must not make the
+                  # CURRENT expected period look missed or force
+                  # daily retries before its window (audit M9).
+                  print(f"::warning::{ds_id} stale missed_release state "
+                        f"for {missed_state.get('expected_period')} "
+                        f"ignored (current expected {expected})")
+                  missed_state = None
+              w_start, w_end = window_for(ds_id, cfg, vintage, expected, period_end)
+              if today > w_end + timedelta(days=MISSED_GRACE_DAYS) \
+                      or missed_state:
+                  missed.append({"dataset": ds_id, "expected_period": expected,
+                                 "latest_period": str(latest),
+                                 "window_end": (missed_state or {}).get(
+                                     "window_end") or w_end.isoformat()})
+
+              # --- direct triggers (no probe needed) -------------------------
+              if first_monday and last_ok != today:
+                  schedule(ds_id, cfg, "full", "first-Monday full re-pull", expected)
+                  continue
+              revision_due = False
+              for (sm, sd), (em, ed) in cfg["revision"] if monday else []:
+                  r_start, r_end = date(today.year, sm, sd), date(today.year, em, ed)
+                  if r_start <= today <= r_end and (last_ok is None or last_ok < r_start):
+                      revision_due = True
+              if revision_due:
+                  schedule(ds_id, cfg, "revision", "revision-season re-pull", expected)
+                  continue
+
+              # --- probe triggers --------------------------------------------
+              in_window = w_start <= today <= w_end
+              if cfg["freq"] == "Y" and not monday and not missed_state \
+                      and (in_window or today > w_end):
+                  # Mondays only even past the window: daily probing
+                  # of an annual release is pure load (audit M9);
+                  # a persisted missed state still retries daily.
+                  rows.append((ds_id, "skip",
+                               f"annual window {w_start}..{w_end}, probes Mondays only"))
+                  continue
+              if in_window or today > w_end or monday or missed_state:
+                  why = ("missed-release retry (persisted state)"
+                         if missed_state else
+                         "in window" if in_window else
+                         "past window (late release?)" if today > w_end
+                         else "Monday light check")
+                  action, reason, _payload = probe(ds_id)
+                  if action == "update":
+                      schedule(ds_id, cfg, "incremental",
+                               f"{why}; probe: {reason}", expected)
+                  else:
+                      rows.append((ds_id, "skip", f"{why}; probe: {reason}"))
+                  continue
+              rows.append((ds_id, "skip",
+                           f"outside window {w_start}..{w_end} for {expected}"))
+
+          # GDP conversion wants current fixings: pull MNB along on GDP days.
+          ids = {u["dataset"] for u in updates}
+          if "gdp_quarterly" in ids and "mnb_eur_huf" not in ids \
+                  and only in ("all", "mnb_eur_huf"):
+              schedule("mnb_eur_huf", DATASETS["mnb_eur_huf"], "incremental",
+                       "GDP update day (FX dependency)", None)
+
+          # Missed candidates are NOT suppressed for datasets updating
+          # this run: the alert job runs after the update legs and
+          # re-checks the committed vintage record, so an issue is
+          # opened on the first run that confirms the miss (e.g. GDP
+          # 2026Q3) and never races the auto-close.
+
+          print(f"Gate date (Europe/Budapest): {today} "
+                f"({'Monday' if monday else today.strftime('%A')}"
+                f"{', first Monday' if first_monday else ''})")
+          for ds_id, decision, reason in rows:
+              print(f"  {ds_id:24s} {decision:18s} {reason}")
+          if missed:
+              print("Missed-release candidates: "
+                    + ", ".join(m["dataset"] for m in missed))
+
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary, "a", encoding="utf-8") as fh:
+                  fh.write(f"### Gate {today} (Europe/Budapest)\n\n"
+                           "| dataset | decision | reason |\n|---|---|---|\n")
+                  for ds_id, decision, reason in rows:
+                      fh.write(f"| {ds_id} | {decision} | {reason} |\n")
+                  if missed:
+                      fh.write("\n**Missed-release alert:** "
+                               + ", ".join(m["dataset"] for m in missed) + "\n")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"matrix={json.dumps(updates)}\n")
+              fh.write(f"missed={json.dumps(missed)}\n")
+              fh.write(f"has_updates={'true' if updates else 'false'}\n")
+              fh.write(f"has_missed={'true' if missed else 'false'}\n")
+          PY
+
+      - name: Open issue on gate failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create update-failure --force --color B60205 \
+            --description "Automated data update failed" >/dev/null
+          title="[data-update] gate job failed"
+          existing=$(gh issue list --limit 200 --state open --label update-failure \
+            --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          body="The gate (probe) job failed, so no dataset updates were scheduled this run. Last good data keeps serving. Run: $RUN_URL"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Failed again: $RUN_URL"
+          else
+            gh issue create --title "$title" --label update-failure --body "$body"
+          fi
+
+  # ---------------------------------------------------------------------------
+  # Update legs: one per flagged dataset, failure-isolated.
+  # ---------------------------------------------------------------------------
+  update:
+    name: Update ${{ matrix.dataset }}
+    needs: gate
+    if: needs.gate.outputs.has_updates == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.timeout }}
+    concurrency:
+      group: data-update-${{ matrix.dataset }}
+      cancel-in-progress: false # queue, never cancel a half-written update
+    strategy:
+      fail-fast: false # one dataset's failure blocks only itself (§5.7)
+      max-parallel: 3 # Statinfo politeness + fewer push races
+      matrix:
+        include: ${{ fromJSON(needs.gate.outputs.matrix) }}
+    steps:
+      - name: Checkout (branch tip, full history for rebase-retry push)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install Python
+        run: uv python install
+
+      - name: Sync dependencies (kshstatinfo from PyPI via uv.lock)
+        run: uv sync --locked --no-dev --no-install-project
+
+      - name: Update ${{ matrix.dataset }} (${{ matrix.mode }})
+        id: update
+        env:
+          DATASET: ${{ matrix.dataset }}
+          MODE: ${{ matrix.mode }}
+          REASON: ${{ matrix.reason }}
+        run: |
+          echo "Reason: $REASON"
+          uv run --no-sync python scripts/update_dataset.py \
+            --dataset "$DATASET" --update --mode "$MODE" \
+            --summary-file "$RUNNER_TEMP/summary.json"
+          python3 - <<'PY'
+          import json, os
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "summary.json"),
+                    encoding="utf-8") as fh:
+              s = json.load(fh)
+          print(f"Summary: {s}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"changed={'true' if s.get('changed') else 'false'}\n")
+              fh.write(f"latest_period={s.get('latest_period') or ''}\n")
+          PY
+
+      - name: Commit own dataset files only + push (fetch-rebase-retry)
+        if: steps.update.outputs.changed == 'true'
+        env:
+          DATASET: ${{ matrix.dataset }}
+          MODE: ${{ matrix.mode }}
+          REASON: ${{ matrix.reason }}
+          LATEST: ${{ steps.update.outputs.latest_period }}
+          FILES_JSON: ${{ toJSON(matrix.files) }}
+        run: |
+          # Fail loudly if the script touched anything beyond its own files.
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          allowed = set(json.loads(os.environ["FILES_JSON"]))
+          out = subprocess.run(["git", "status", "--porcelain"],
+                               capture_output=True, text=True, check=True).stdout
+          bad = [ln[3:] for ln in out.splitlines() if ln[3:] not in allowed]
+          if bad:
+              print("::error::update touched files outside its dataset set: "
+                    + ", ".join(bad)
+                    + " (add derived files to the gate FILES table first)")
+              sys.exit(1)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # shellcheck disable=SC2046
+          git add -- $(python3 -c 'import json,os; print(" ".join(json.loads(os.environ["FILES_JSON"])))')
+          if git diff --cached --quiet; then
+            echo "::warning::script reported changed=true but no diff in own files; nothing to commit"
+            exit 0
+          fi
+          git commit \
+            -m "data($DATASET): update to ${LATEST:-unknown} ($MODE)" \
+            -m "Reason: $REASON" \
+            -m "Source: KSH Statinfo via scripts/update_dataset.py; vintage record data/vintage/$DATASET.json"
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              pushed=true
+              break
+            fi
+            echo "Push rejected (attempt $attempt); fetching + rebasing…"
+            git fetch origin "${GITHUB_REF_NAME}"
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort
+              echo "::error::rebase conflict pushing $DATASET (files should be disjoint per dataset)"
+              exit 1
+            fi
+            sleep $((attempt * 5 + RANDOM % 5))
+          done
+          if [ "$pushed" != "true" ]; then
+            echo "::error::push failed after 5 attempts for $DATASET"
+            exit 1
+          fi
+
+      - name: Close resolved failure/missed issues
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATASET: ${{ matrix.dataset }}
+          LATEST: ${{ steps.update.outputs.latest_period }}
+          EXPECTED: ${{ matrix.expected_period }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # Failure issues close on any successful leg; missed-release issues
+          # only once the dataset has actually caught up to the expected
+          # period (lexicographic compare works for YYYY-MM / YYYYQn / YYYY).
+          # Only this dataset's own labelled issues are ever closed;
+          # missed-release issues additionally only when the title
+          # names the expected period just obtained (never others').
+          today=$(TZ=Europe/Budapest date +%F)
+          close_label() {
+            gh issue list --limit 200 --state open --label "$1" \
+              --label "dataset:$DATASET" --json number,title \
+              --jq '.[] | "\(.number)\t\(.title)"' |
+            while IFS="$(printf '\t')" read -r n title; do
+              if [ "$1" = "missed-release" ]; then
+                case "$title" in
+                  *"$EXPECTED"*) ;;
+                  *) echo "Leaving #$n open (different period): $title"; continue ;;
+                esac
+              fi
+              gh issue close "$n" --comment \
+                "Resolved: $DATASET obtained period ${LATEST:-?} on $today. Run: $RUN_URL"
+            done
+          }
+          close_label update-failure
+          # Missed issues close ONLY with a known expected period
+          # that has actually been obtained: empty EXPECTED/LATEST
+          # previously closed every missed issue of the dataset
+          # (audit M9).
+          if [ -n "$EXPECTED" ] && [ -n "$LATEST" ] && [ ! "$LATEST" \< "$EXPECTED" ]; then
+            close_label missed-release
+          else
+            echo "Not closing missed-release issues (EXPECTED='$EXPECTED' LATEST='$LATEST')"
+          fi
+
+      - name: Open issue on update failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATASET: ${{ matrix.dataset }}
+          MODE: ${{ matrix.mode }}
+          REASON: ${{ matrix.reason }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create update-failure --force --color B60205 \
+            --description "Automated data update failed" >/dev/null
+          gh label create "dataset:$DATASET" --force --color 1D76DB \
+            --description "Dataset $DATASET" >/dev/null
+          title="[data-update] $DATASET update failed"
+          existing=$(gh issue list --limit 200 --state open --label update-failure \
+            --label "dataset:$DATASET" --search "in:title \"$title\"" \
+            --json number --jq '.[0].number // empty')
+          body=$(printf 'Update leg for **%s** (mode: %s) failed.\n\nReason scheduled: %s\nRun: %s\n\nLast good parquet keeps serving; other datasets are unaffected. The gate will retry on the next weekday run.' \
+            "$DATASET" "$MODE" "$REASON" "$RUN_URL")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Failed again: $RUN_URL"
+          else
+            gh issue create --title "$title" \
+              --label update-failure --label "dataset:$DATASET" --body "$body"
+          fi
+
+  # ---------------------------------------------------------------------------
+  # Missed-release detector: expected window closed, no new period.
+  # ---------------------------------------------------------------------------
+  alert-missed:
+    name: Missed release ${{ matrix.dataset }}
+    needs: [gate, update]
+    # always(): run even if an update leg failed; the vintage
+    # re-check below decides whether the miss is still real.
+    if: always() && needs.gate.outputs.has_missed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: data-update-alert-${{ matrix.dataset }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.gate.outputs.missed) }}
+    steps:
+      - name: Checkout (branch tip, post-update vintage records)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - name: Re-check vintage (skip if obtained this run)
+        id: recheck
+        env:
+          DATASET: ${{ matrix.dataset }}
+          EXPECTED: ${{ matrix.expected_period }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          ds, expected = os.environ["DATASET"], os.environ["EXPECTED"]
+          try:
+              with open(f"data/vintage/{ds}.json", encoding="utf-8") as fh:
+                  vintage = json.load(fh)
+          except (OSError, json.JSONDecodeError):
+              vintage = {}
+          latest = str(vintage.get("latest_period") or "")
+          still = bool(expected) and latest < expected
+          print(f"{ds}: latest={latest or '?'} expected={expected} "
+                f"missed_state={vintage.get('missed_release')} "
+                f"still_missing={still}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"still_missing={'true' if still else 'false'}\n")
+          PY
+
+      - name: Open deduped missed-release issue
+        if: steps.recheck.outputs.still_missing == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATASET: ${{ matrix.dataset }}
+          EXPECTED: ${{ matrix.expected_period }}
+          LATEST: ${{ matrix.latest_period }}
+          WINDOW_END: ${{ matrix.window_end }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create missed-release --force --color D93F0B \
+            --description "Expected data release did not land in Statinfo" >/dev/null
+          gh label create "dataset:$DATASET" --force --color 1D76DB \
+            --description "Dataset $DATASET" >/dev/null
+          title="[data-update] $DATASET missed expected release ${EXPECTED:-}"
+          existing=$(gh issue list --limit 200 --state open --label missed-release \
+            --label "dataset:$DATASET" --search "in:title \"$title\"" \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "Issue #$existing already open for $DATASET ${EXPECTED:-}; not duplicating."
+            exit 0
+          fi
+          body=$(printf 'Expected period **%s** for **%s** had not landed in Statinfo by the end of its gate window (%s, +2d grace). Latest period in dashboard: **%s**.\n\nThe gate retries this dataset on every subsequent run (persisted missed-release state in data/vintage/$DATASET.json) and will update + auto-close this issue when the data lands. If KSH has changed its release calendar, adjust the gate window table in .github/workflows/data-update.yml.\n\nRun: %s' \
+            "${EXPECTED:-?}" "$DATASET" "$WINDOW_END" "$LATEST" "$RUN_URL")
+          gh issue create --title "$title" \
+            --label missed-release --label "dataset:$DATASET" --body "$body"

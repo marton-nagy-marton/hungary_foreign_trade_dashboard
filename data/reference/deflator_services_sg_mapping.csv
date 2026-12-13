@@ -1,0 +1,92 @@
+ebops,sg,sg_fallback,scope,quality,note
+TOTAL,TOTAL,TOTAL,B-B,total,
+001,TOTAL,TOTAL,B-B,no_proxy_total_fallback,javítás/karbantartás: nincs SG-megfelelő
+004,TOTAL,TOTAL,B-B,no_proxy_total_fallback,bérmunka: feldolgozóipari (C) index nincs az SG-ben
+205,H,TOTAL,B-B,reasonable,szállítás összesen -> H
+206,H,TOTAL,B-B,partial,tengeri: nincs 50-es index
+207,H,TOTAL,B-B,partial,
+208,H,TOTAL,B-B,partial,
+209,H,TOTAL,B-B,partial,
+210,H,TOTAL,B-B,partial,légi: nincs 51-es index
+211,H,TOTAL,B-B,partial,
+212,H,TOTAL,B-B,partial,
+213,H,TOTAL,B-B,partial,
+218,H,TOTAL,B-B,partial,űrszállítás
+219,H,TOTAL,B-B,partial,vasúti
+220,H,TOTAL,B-B,partial,
+221,H,TOTAL,B-B,partial,
+222,H,TOTAL,B-B,partial,
+223,49,H,B-B,reasonable,közúti -> 49 (EBS); előtte H
+224,49,H,B-B,reasonable,
+225,49,H,B-B,reasonable,
+226,52,H,B-B,reasonable,közúti kiegészítő -> 52
+227,H,TOTAL,B-B,partial,belvízi
+228,H,TOTAL,B-B,partial,
+229,H,TOTAL,B-B,partial,
+230,H,TOTAL,B-B,partial,
+231,49,H,B-B,partial,csővezeték -> 49
+233,49,H,B-B,partial,
+234,TOTAL,TOTAL,B-B,no_proxy_total_fallback,villamosenergia-átvitel: nincs SG-megfelelő
+232,52,H,B-B,reasonable,egyéb kiegészítő -> 52
+246,53,H,B-B,good,postai/futár -> 53
+958,53,H,B-B,good,
+959,53,H,B-B,good,
+236,I,TOTAL,B-ALL,reasonable,"turizmus -> I (55+56), csak EBS 2016-tól, B-ALL"
+007,TOTAL,TOTAL,B-B,no_proxy_total_fallback,illegális szolgáltatások (memo)
+008,I,TOTAL,B-ALL,reasonable,turizmus alapadatok (memo)
+291,TOTAL,TOTAL,B-B,no_proxy_total_fallback,kormányzati: nincs SG-megfelelő
+292,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+293,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+294,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+981,TOTAL,TOTAL,B-B,partial,üzleti szolgáltatások aggregátum -> összesen index
+247,61,J,B-B,good,távközlés -> 61
+249,TOTAL,TOTAL,B-B,no_proxy_total_fallback,építés: F ágazat nincs az SG-ben
+250,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+251,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+253,TOTAL,TOTAL,B-B,no_proxy_total_fallback,biztosítás: K ágazat nincs az SG-ben
+244,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+248,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+252,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+258,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+455,TOTAL,TOTAL,B-B,no_proxy_total_fallback,publikációs mutató (memo)
+456,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+457,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+261,TOTAL,TOTAL,B-B,no_proxy_total_fallback,pénzügyi: K ágazat nincs az SG-ben
+260,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+887,TOTAL,TOTAL,B-B,no_proxy_total_fallback,FISIM
+262,62,J,B-B,good,számítástechnikai és információs -> 62 (63 is közel áll)
+005,62,J,B-B,partial,szoftver-tulajdonjog adásvétele
+263,62,J,B-B,good,
+264,63,J,B-B,good,információs -> 63
+889,63,J,B-B,reasonable,hírügynökség -> 63
+890,63,J,B-B,reasonable,adatbázis/on-line kiadás -> 63
+268,M,TOTAL,B-B,reasonable,egyéb üzleti -> M (N is része lenne)
+271,82,N,B-B,partial,kereskedelemhez kapcsolódó
+272,77,N,B-B,good,operatív lízing -> 77 (EBS)
+286,M,TOTAL,B-B,reasonable,
+274,69,M,B-B,reasonable,jogi/számviteli/tanácsadás/PR
+275,69,M,B-B,good,jogi -> 69
+276,69,M,B-B,good,számviteli/adó -> 69
+277,702,M,B-B,good,üzletviteli tanácsadás/PR -> 702
+278,73,M,B-B,good,hirdetés/piackutatás -> 73
+281,81,N,B-B,partial,mezőgazdasági/bányászati/egyéb
+282,81,N,B-B,reasonable,hulladékkezelés -> 81 (EBS)
+283,TOTAL,TOTAL,B-B,no_proxy_total_fallback,mezőgazdasági/bányászati szolgáltatás
+284,74,M,B-B,reasonable,egyéb szakmai/műszaki -> 74
+875,TOTAL,TOTAL,B-B,no_proxy_total_fallback,K+F: 72-es index nincs az SG-ben
+876,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+877,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+878,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+880,71,M,B-B,good,építészeti/mérnöki/műszaki -> 71
+881,71,M,B-B,good,
+882,71,M,B-B,good,
+883,74,M,B-B,reasonable,tudományos/egyéb műszaki -> 74
+287,59,J,B-B,partial,személyes/kulturális/szórakoztatási -> 59 (58/60 is)
+006,59,J,B-B,partial,audiovizuális tulajdonjog
+288,59,J,B-B,reasonable,audiovizuális -> 59
+289,TOTAL,TOTAL,B-B,no_proxy_total_fallback,egyéb személyes (oktatás/egészségügy)
+895,TOTAL,TOTAL,B-B,no_proxy_total_fallback,oktatás
+896,TOTAL,TOTAL,B-B,no_proxy_total_fallback,egészségügy
+897,TOTAL,TOTAL,B-B,no_proxy_total_fallback,
+898,TOTAL,TOTAL,B-B,no_proxy_total_fallback,szabadidő/kulturális örökség
+893,TOTAL,TOTAL,B-B,no_proxy_total_fallback,szellemi tulajdon díjai: nincs SG-megfelelő

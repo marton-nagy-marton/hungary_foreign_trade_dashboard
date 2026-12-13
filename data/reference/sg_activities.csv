@@ -1,0 +1,37 @@
+activity_code,name_hu,in_old,in_ebs
+49,"49== Szárazföldi, csővezetékes szállítás",0,1
+494,"494= Közúti áruszállítás, költöztetés",1,0
+52,"52== Raktározás, szállítást kiegészítő tevékenység",0,1
+521,"521= Raktározás, tárolás",1,0
+5224,5224 Rakománykezelés,1,0
+53,"53== Postai, futárpostai tevékenység",1,1
+532,"532= Egyéb postai, futárpostai tevékenység",1,0
+55,55== Szálláshely-szolgáltatás,0,1
+56,56== Vendéglátás,0,1
+58,58== Kiadói tevékenység,0,1
+59,"59== Film, video, televízióműsor gyártása, hangfelvétel-kiadás",0,1
+60,"60== Műsorösszeállítás, műsorszolgáltatás",0,1
+61,61== Távközlés,1,1
+62,62== Információ-technológiai szolgáltatás,1,1
+63,63== Információs szolgáltatás,1,1
+68,68== Ingatlanügyletek,0,1
+69,"69== Jogi, számviteli, adószakértői tevékenység",0,1
+69+702,"69+702 Jogi, számviteli tevékenység, üzletviteli tanácsadás",1,0
+702,702= Üzletviteli tanácsadás,0,1
+71,"71== Építészmérnöki tevékenység; műszaki vizsgálat, elemzés",1,1
+73,"73== Reklám, piackutatás",1,1
+74,"74== Egyéb szakmai, tudományos, műszaki tevékenység",0,1
+77,"77== Kölcsönzés, operatív lízing",0,1
+78,78== Munkaerőpiaci szolgáltatás,1,1
+79,"79== Utazásközvetítés, utazásszervezés, egyéb foglalás",0,1
+80,"80== Biztonsági, nyomozói tevékenység",1,1
+81,"81== Építményüzemeltetés, zöldterület-kezelés",0,1
+812,812= Takarítás,1,0
+82,"82== Adminisztratív, kiegészítő egyéb üzleti szolgáltatás",0,1
+H,"H Szállítás, raktározás",1,1
+I,"I Szálláshely-szolgáltatás, vendéglátás",0,1
+J,"J Információ, kommunikáció",1,1
+L,L Ingatlanügyletek,0,1
+M,"M Szakmai, tudományos, műszaki tevékenység",1,1
+N,N Adminisztratív és szolgáltatást támogató tevékenység,1,1
+TOTAL,Mindösszesen Szolgáltatási tevékenységek,1,1

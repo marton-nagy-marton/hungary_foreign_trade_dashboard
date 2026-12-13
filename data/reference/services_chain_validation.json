@@ -1,0 +1,128 @@
+{
+  "generated": "2026-12-13T17:29:04+01:00",
+  "segments": [
+    {
+      "cube": "KDA22",
+      "quarters": [
+        "2010Q1",
+        "2018Q4"
+      ]
+    },
+    {
+      "cube": "KDA42",
+      "quarters": [
+        "2019Q1",
+        "latest"
+      ]
+    },
+    {
+      "cube": "KDA02_W",
+      "years": [
+        2017,
+        2018
+      ]
+    },
+    {
+      "cube": "KDA32_W",
+      "years": [
+        2019,
+        "latest"
+      ]
+    }
+  ],
+  "eu27_fixed_composition": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE"
+  ],
+  "comparisons": [
+    {
+      "label": "KDA42 vs KDA22 2019 total",
+      "keys": 8,
+      "total_new_eur": 46517614000.0,
+      "total_old_eur": 46376258000.0,
+      "total_rel_diff": 0.0030480251338950203,
+      "max_abs_rel_diff": 0.0056975259658986685,
+      "median_abs_rel_diff": 0.0024263011022649613
+    },
+    {
+      "label": "KDA42 vs KDA22 2019 partner",
+      "keys": 1429,
+      "total_new_eur": 239094954000.0,
+      "total_old_eur": 211525549000.0,
+      "total_rel_diff": 0.13033605221844857,
+      "max_abs_rel_diff": 1.0,
+      "median_abs_rel_diff": 0.0
+    },
+    {
+      "label": "EU27 derived vs B6 published 2019-2025",
+      "keys": 62,
+      "total_new_eur": 274032794000.0,
+      "total_old_eur": 276826423000.0,
+      "total_rel_diff": -0.010091626983165548,
+      "max_abs_rel_diff": 0.031811412488098184,
+      "median_abs_rel_diff": 0.008257745876075567
+    },
+    {
+      "label": "EU27 derived vs D1 EU-28 published 2010-2018",
+      "keys": 72,
+      "total_new_eur": 189813842000.0,
+      "total_old_eur": 214648863000.0,
+      "total_rel_diff": -0.11570068740592397,
+      "max_abs_rel_diff": 0.23375491735930742,
+      "median_abs_rel_diff": 0.11026279192097009
+    },
+    {
+      "label": "KDA32_W vs KDA02_W 2019 total",
+      "keys": 2,
+      "total_new_eur": 46517614000.0,
+      "total_old_eur": 46182051000.0,
+      "total_rel_diff": 0.007266091321929379,
+      "max_abs_rel_diff": 0.01226806962234339,
+      "median_abs_rel_diff": 0.006262796328152383
+    },
+    {
+      "label": "KDA32_W vs KDA02_W 2019 partner",
+      "keys": 156,
+      "total_new_eur": 216164553000.0,
+      "total_old_eur": 184336973000.0,
+      "total_rel_diff": 0.1726597734682342,
+      "max_abs_rel_diff": 1.5727164044072506,
+      "median_abs_rel_diff": 0.0
+    },
+    {
+      "label": "KDA32_W vs KDA02_W 2019 category",
+      "keys": 54,
+      "total_new_eur": 136385411000.0,
+      "total_old_eur": 135378722000.0,
+      "total_rel_diff": 0.007436094721000542,
+      "max_abs_rel_diff": 0.056694391660654715,
+      "median_abs_rel_diff": 0.0
+    }
+  ],
+  "quarterly_rows": 34330,
+  "annual_rows": 24290
+}

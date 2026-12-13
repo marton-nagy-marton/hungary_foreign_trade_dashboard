@@ -1,0 +1,83 @@
+{
+  "dataset_id": "services_annual_cross",
+  "source_cubes": [
+    "KDA02_W",
+    "KDA32_W"
+  ],
+  "coverage_start": "2017",
+  "coverage_end": "2025",
+  "latest_period": "2025",
+  "latest_complete_period": {
+    "M": "2025-12",
+    "Q": "2025Q4",
+    "Y": "2025"
+  },
+  "provisional_periods": [],
+  "fetched_at": "2026-12-13T17:29:04+01:00",
+  "last_success_at": "2026-12-13T17:29:04+01:00",
+  "last_attempt_at": "2026-12-13T17:29:04+01:00",
+  "expected_next_period": "2026",
+  "expected_window": {
+    "start": "2027-09-01",
+    "end": "2027-10-31"
+  },
+  "revision_window": "all years every update (small); Sep-Oct landing window",
+  "row_count": 24290,
+  "content_hash": "5085091e8285b60bfe6d0e63b83e0ff051f00735d2e266ff2a9c3bde6ccfc725",
+  "schema_version": 1,
+  "mapping_version": 1,
+  "status": "ok",
+  "last_error": null,
+  "commit_sha": null,
+  "unknown_members": [],
+  "validation": {
+    "max_rel_diff_partition_vs_total": 0.0,
+    "services_chain_comparisons": [
+      {
+        "label": "KDA32_W vs KDA02_W 2019 total",
+        "keys": 2,
+        "total_new_eur": 46517614000.0,
+        "total_old_eur": 46182051000.0,
+        "total_rel_diff": 0.007266091321929379,
+        "max_abs_rel_diff": 0.01226806962234339,
+        "median_abs_rel_diff": 0.006262796328152383
+      },
+      {
+        "label": "KDA32_W vs KDA02_W 2019 partner",
+        "keys": 156,
+        "total_new_eur": 216164553000.0,
+        "total_old_eur": 184336973000.0,
+        "total_rel_diff": 0.1726597734682342,
+        "max_abs_rel_diff": 1.5727164044072506,
+        "median_abs_rel_diff": 0.0
+      },
+      {
+        "label": "KDA32_W vs KDA02_W 2019 category",
+        "keys": 54,
+        "total_new_eur": 136385411000.0,
+        "total_old_eur": 135378722000.0,
+        "total_rel_diff": 0.007436094721000542,
+        "max_abs_rel_diff": 0.056694391660654715,
+        "median_abs_rel_diff": 0.0
+      }
+    ],
+    "rows": 24290,
+    "extra_columns": [],
+    "periods_continuous": true,
+    "periods": [
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "both_flows_each_period": true,
+    "value_eur_min": -110411000.0,
+    "value_eur_max": 38299835000.0
+  },
+  "missed_release": null
+}

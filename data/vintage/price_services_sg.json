@@ -1,0 +1,414 @@
+{
+  "dataset_id": "price_services_sg",
+  "source_cubes": [
+    "SG1A01",
+    "SG2A01",
+    "SG1A03",
+    "SG2A03"
+  ],
+  "coverage_start": "2010Q1",
+  "coverage_end": "2026Q2",
+  "latest_period": "2026Q2",
+  "latest_complete_period": {
+    "M": "2026-06",
+    "Q": "2026Q2",
+    "Y": "2025"
+  },
+  "provisional_periods": [],
+  "fetched_at": "2026-12-12T23:56:12+01:00",
+  "last_success_at": "2026-12-12T23:56:12+01:00",
+  "last_attempt_at": "2026-12-12T23:56:12+01:00",
+  "expected_next_period": "2026Q3",
+  "expected_window": {
+    "start": "2026-12-17",
+    "end": "2027-01-01"
+  },
+  "revision_window": "trailing 8 quarters every update; late-Mar annual revision; monthly full re-pull",
+  "row_count": 3672,
+  "content_hash": "9b18ddd41e260d612b2636db9df45bbc13cea25510e411f3b8b51095327d54f8",
+  "schema_version": 1,
+  "mapping_version": 1,
+  "status": "ok",
+  "last_error": null,
+  "commit_sha": null,
+  "unknown_members": [],
+  "validation": {
+    "splice": {
+      "B-ALL/49": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/494": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-ALL/52": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/521": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-ALL/5224": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-ALL/53": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.7386533433057556
+      },
+      "B-ALL/532": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-ALL/55": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/56": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/58": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/59": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/60": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/61": {
+        "overlap_quarters": 20,
+        "splice_ratio": 1.4741491745513953
+      },
+      "B-ALL/62": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.9005815175167301
+      },
+      "B-ALL/63": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.913270293316199
+      },
+      "B-ALL/68": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/69": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/69+702": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-ALL/702": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/71": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.8678232406545183
+      },
+      "B-ALL/73": {
+        "overlap_quarters": 20,
+        "splice_ratio": 1.06919760738315
+      },
+      "B-ALL/74": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/77": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/78": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.8146072379387856
+      },
+      "B-ALL/79": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/80": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.7139660953431961
+      },
+      "B-ALL/81": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/812": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-ALL/82": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/H": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.9124954652795916
+      },
+      "B-ALL/I": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/J": {
+        "overlap_quarters": 20,
+        "splice_ratio": 1.0869748382202655
+      },
+      "B-ALL/L": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-ALL/M": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.9127884525108836
+      },
+      "B-ALL/N": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.8082255354655355
+      },
+      "B-ALL/TOTAL": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.925441246870758
+      },
+      "B-B/49": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/494": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-B/52": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/521": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-B/5224": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-B/53": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.7449695045584026
+      },
+      "B-B/532": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-B/55": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/56": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/58": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/59": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/60": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/61": {
+        "overlap_quarters": 20,
+        "splice_ratio": 2.4576787282375294
+      },
+      "B-B/62": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.9005815175167301
+      },
+      "B-B/63": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.913270293316199
+      },
+      "B-B/68": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/69": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/69+702": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-B/702": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/71": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.8678232406545183
+      },
+      "B-B/73": {
+        "overlap_quarters": 20,
+        "splice_ratio": 1.06919760738315
+      },
+      "B-B/74": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/77": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/78": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.8146072379387856
+      },
+      "B-B/79": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/80": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.7139660953431961
+      },
+      "B-B/81": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/812": {
+        "overlap_quarters": 0,
+        "splice_ratio": null,
+        "old_only_total_ratio": true
+      },
+      "B-B/82": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/H": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.9388650101399069
+      },
+      "B-B/I": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/J": {
+        "overlap_quarters": 20,
+        "splice_ratio": 1.3013643310334948
+      },
+      "B-B/L": {
+        "overlap_quarters": 0,
+        "splice_ratio": null
+      },
+      "B-B/M": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.9129343083966225
+      },
+      "B-B/N": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.8118666747746733
+      },
+      "B-B/TOTAL": {
+        "overlap_quarters": 20,
+        "splice_ratio": 0.9807753677705477
+      }
+    },
+    "rows": 3672,
+    "periods": [
+      "20101",
+      "20102",
+      "20103",
+      "20104",
+      "20111",
+      "20112",
+      "20113",
+      "20114",
+      "20121",
+      "20122",
+      "20123",
+      "20124",
+      "20131",
+      "20132",
+      "20133",
+      "20134",
+      "20141",
+      "20142",
+      "20143",
+      "20144",
+      "20151",
+      "20152",
+      "20153",
+      "20154",
+      "20161",
+      "20162",
+      "20163",
+      "20164",
+      "20171",
+      "20172",
+      "20173",
+      "20174",
+      "20181",
+      "20182",
+      "20183",
+      "20184",
+      "20191",
+      "20192",
+      "20193",
+      "20194",
+      "20201",
+      "20202",
+      "20203",
+      "20204",
+      "20211",
+      "20212",
+      "20213",
+      "20214",
+      "20221",
+      "20222",
+      "20223",
+      "20224",
+      "20231",
+      "20232",
+      "20233",
+      "20234",
+      "20241",
+      "20242",
+      "20243",
+      "20244",
+      "20251",
+      "20252",
+      "20253",
+      "20254",
+      "20261",
+      "20262"
+    ],
+    "expected_periods_ok": true,
+    "index_level_min": 59.683190139105044,
+    "index_level_max": 438.2573955948043
+  },
+  "missed_release": null,
+  "deflator_base": "latest index period (today's prices); stored levels anchored 2021 average = 100, deflation uses level ratios",
+  "fx_convention": "HUF-based index; V_const = V_EUR * (E_t/E_latest) / (P_t/P_latest), E = MNB period-average EUR/HUF"
+}

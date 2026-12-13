@@ -1,0 +1,92 @@
+code,ksh_code,name,partition,in_quarterly,in_annual_cross
+TOTAL,K98_200,Szolgáltatások összesen,0,1,1
+001,K98_001,Javítási és karbantartási szolgáltatások,1,1,1
+004,K98_004,Bérmunka szolgáltatási díj,1,1,1
+205,K98_205,Szállítás,1,1,1
+206,K98_206,Tengeri szállítás,0,1,1
+207,K98_207,Tengeri személyszállítás,0,1,0
+208,K98_208,Tengeri áruszállítás,0,1,0
+209,K98_209,Tengeri szállítást kiegészítő szolgáltatások,0,1,0
+210,K98_210,Légi szállítás,0,1,1
+211,K98_211,Légi személyszállítás,0,1,0
+212,K98_212,Légi áruszállítás,0,1,0
+213,K98_213,Légi szállítást kiegészítő szolgáltatások,0,1,0
+218,K98_218,Űrszállítás,0,1,1
+219,K98_219,Vasúti szállítás,0,1,1
+220,K98_220,Vasúti személyszállítás,0,1,0
+221,K98_221,Vasúti áruszállítás,0,1,0
+222,K98_222,Vasúti szállítást kiegészítő szolgáltatások,0,1,0
+223,K98_223,Közúti szállítás,0,1,1
+224,K98_224,Közúti személyszállítás,0,1,0
+225,K98_225,Közúti áruszállítás,0,1,0
+226,K98_226,Közúti szállítást kiegészítő szolgáltatások,0,1,0
+227,K98_227,Belvízi és folyami szállítás,0,1,1
+228,K98_228,Belvízi és folyami személyszállítás,0,1,0
+229,K98_229,Belvízi és folyami áruszállítás,0,1,0
+230,K98_230,Belvízi és folyami szállítást kiegészítő szolgáltatások,0,1,0
+231,K98_231,Csővezetékes szállítás és villamosenergia-átvitel (aggregátum),0,1,1
+233,K98_233,Csővezetékes szállítás,0,1,0
+234,K98_234,Villamosenergia-átvitel,0,1,0
+232,K98_232,Egyéb kiegészítő szállítási szolgáltatások,0,1,1
+246,K98_246,Postai és futárszolgálat (aggregátum),0,1,1
+958,K98_958,Postai szolgáltatás,0,1,0
+959,K98_959,Futárszolgálat,0,1,0
+236,K98_236,Turizmus (aggregátum),1,1,1
+007,K98_007,Illegális szolgáltatások,0,1,1
+008,K98_008,Turizmus alapadatok,0,1,1
+291,K98_291,Máshova nem sorolt kormányzati szolgáltatások,1,1,1
+292,K98_292,Követségek és konzulátusok,0,1,1
+293,K98_293,Katonai kirendeltségek,0,1,1
+294,K98_294,Egyéb kormányzati szolgáltatások,0,1,1
+981,K98_981,Üzleti szolgáltatások,0,1,1
+247,K98_247,Távközlési szolgáltatások,1,1,1
+249,K98_249,Építési-szerelési szolgáltatások,1,1,1
+250,K98_250,Külföldön teljesített építési-szerelési szolgáltatások,0,1,0
+251,K98_251,Belföldön teljesített építési-szerelési szolgáltatások,0,1,0
+253,K98_253,Biztosítási szolgáltatások,1,1,1
+244,K98_244,Életbiztosítások,0,1,0
+248,K98_248,Nyugdíjalapok,0,1,0
+252,K98_252,Standardizált garanciavállalás,0,1,0
+258,K98_258,Biztosítási tevékenységhez kapcsolódó kiegészítő szolgáltatások,0,1,0
+455,K98_455,Szállítmánybiztosítás szolgáltatási díja (publikációs mutató),0,1,0
+456,K98_456,Egyéb közvetlen biztosítás szolgáltatási díja (publikációs mutató),0,1,0
+457,K98_457,Viszontbiztosítás szolgáltatási díja (publikációs mutató),0,1,0
+261,K98_261,Pénzügyi szolgáltatások,1,1,1
+260,K98_260,Pénzügyi szolgáltatások,0,1,0
+887,K98_887,FISIM,0,1,0
+262,K98_262,Számítástechnikai és információs szolgáltatások,1,1,1
+005,K98_005,Számítástechnikai szoftverek és alkalmazások eredeti példányainak és tulajdonjogának adásvétele,0,1,0
+263,K98_263,Számítástechnikai szolgáltatások,0,1,0
+264,K98_264,Információs szolgáltatások,0,1,0
+889,K98_889,Hírügynökségi szolgáltatások,0,1,0
+890,K98_890,"Adatbázis-szolgáltatás, on-line kiadás",0,1,0
+268,K98_268,Egyéb üzleti szolgáltatások,1,1,1
+271,K98_271,"Egyéb, kereskedelemhez kapcsolódó szolgáltatások",0,1,0
+272,K98_272,Operatív lízing,0,1,0
+286,K98_286,"Egyéb üzleti, szakmai és műszaki szolgáltatások",0,1,0
+274,K98_274,"Jogi, számviteli, üzletiviteli tanácsadás és PR szolgáltatások",0,1,0
+275,K98_275,Jogi szolgáltatások,0,1,0
+276,K98_276,"Számviteli, könyvelési, könyvvizsgálói és adótanácsadói szolgáltatások",0,1,0
+277,K98_277,Üzletviteli tanácsadás és PR-szolgáltatások,0,1,0
+278,K98_278,"Hirdetés, piackutatás és közvélemény-kutatás",0,1,0
+281,K98_281,"Mezőgazdasági, bányázati és egyéb szolgáltatások",0,1,0
+282,K98_282,"Hulladékkezelés, szennyeződés mentesítés",0,1,0
+283,K98_283,"Mezőgazdasági, bányászati szolgáltatások",0,1,0
+284,K98_284,"Egyéb (máshová nem sorolt) üzleti, szakmai és műszaki szolgáltatások",0,1,0
+875,K98_875,Kutatás-fejlesztési szolgáltatások,0,1,0
+876,K98_876,Egyedi és nem egyedi kutatás-fejlesztési szolgáltatásnyújtás,0,1,0
+877,K98_877,K+F eredményéhez kapcsolódó jogok adásvétele,0,1,0
+878,K98_878,"Egyéb, máshová nem sorolt kutatás-fejlesztési szolgáltatás",0,1,0
+880,K98_880,"Építészeti, mérnöki, tudományos és egyéb műszaki szolgáltatások",0,1,0
+881,K98_881,Építészeti szolgáltatások,0,1,0
+882,K98_882,Mérnöki szolgáltatások,0,1,0
+883,K98_883,Tudományos és egyéb műszaki szolgáltatások,0,1,0
+287,K98_287,"Személyes, kulturális és szórakoztatási szolgáltatások",1,1,1
+006,K98_006,Audiovizuális termékekhez kapcsolódó tulajdonjogok adásvétele,0,1,0
+288,K98_288,Audiovizuális és kapcsolódó szolgáltatások,0,1,0
+289,K98_289,"Egyéb személyes, kulturális és szórakoztatási szolgáltatások (audiovizuális szolgáltatásokon kívül)",0,1,0
+895,K98_895,Oktatási szolgáltatások,0,1,0
+896,K98_896,Egészségügyi szolgáltatások,0,1,0
+897,K98_897,Egyéb személyes szolgáltatások,0,1,0
+898,K98_898,Szabadidős tevékenységekkel és kulturális örökséggel kapcsolatos szolgáltatások,0,1,0
+893,K98_893,Szellemi tulajdon használatáért kapott/fizetett díjak,1,1,1
