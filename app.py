@@ -217,7 +217,7 @@ st.markdown(
     .kpi-kartya-compact .kpi-delta {font-size: 11px;}
     .sidebar-data-note {font-size: 11px !important; color: #5A6B7C; margin: -8px 0 0 0;}
     .sidebar-availability {font-size: 11px; color: #5A6B7C; line-height: 1.5;}
-    .sidebar-source {font-size: 11px; color: #5A6B7C; margin-top: 10px;}
+    .sidebar-source {font-size: 14px; color: #5A6B7C;}
     .abra-labjegyzet {font-size: 11px; color: #5A6B7C; line-height: 1.45; margin: 2px 0 10px 0;}
     .gorgetheto-tabla {overflow-x: auto; max-width: 100%; margin-bottom: 12px; border: 1px solid #E3E8EE; border-radius: 8px;}
     .gorgetheto-tabla table {border-collapse: collapse; min-width: 760px; width: max-content; max-width: none; font-size: 13px;}
@@ -2811,8 +2811,7 @@ with st.sidebar:
     else:
         N_KATEGORIA = st.session_state.get("number_categories", 5)
 
-    st.markdown('<div class="sidebar-source">Forrás: KSH</div>',
-                unsafe_allow_html=True)
+    st.markdown('<div class="sidebar-source">Forrás: KSH</div>', unsafe_allow_html=True)
 
 _write_query_params(DOMAIN, OLDAL, BONTAS, ERTEKTIPUS)
 LEGFRISSEBB = IDOSZAKOK[-1] if IDOSZAKOK else None
