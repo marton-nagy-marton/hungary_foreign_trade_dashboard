@@ -108,6 +108,25 @@ def period_member(freq, period):
     return period  # YYYY-MM and YYYY are already member codes
 
 
+def coverage_start_str(freq, first):
+    """Stored period-column minimum -> coverage-start display string.
+
+    `first` is an int period code for M/Q/Y but a datetime.date for
+    the daily MNB dataset, so branches must be evaluated lazily --
+    a dict-literal dispatch evaluates int(first) for every freq and
+    crashes on dates (mnb_eur_huf update failure, 2026-12-14).
+    """
+    if freq == "M":
+        return f"{int(first) // 100:04d}-{int(first) % 100:02d}"
+    if freq == "Q":
+        return f"{int(first) // 10:04d}Q{int(first) % 10}"
+    if freq == "Y":
+        return f"{int(first):04d}"
+    if freq == "D":
+        return str(first)[:10]
+    raise ValueError(freq)
+
+
 def read_vintage(dataset_id):
     path = os.path.join(REPO_ROOT, "data", "vintage", f"{dataset_id}.json")
     if not os.path.isfile(path):
@@ -799,12 +818,7 @@ def update(dataset_id, mode, *, checkpoint_dir=None, workers=1,
     facts = {**facts, **datasets.validate_frame(dataset_id, frame)}
     _period_col = cfg["period_column"]
     _first = frame[_period_col].min()
-    coverage_start = {
-        "M": datasets.month_str(int(_first)),
-        "Q": datasets.quarter_str(int(_first)),
-        "Y": f"{int(_first):04d}",
-        "D": str(_first)[:10],
-    }[cfg["freq"]]
+    coverage_start = coverage_start_str(cfg["freq"], _first)
     validation = {**info.get("validation", {}), **facts}
     unknowns = info.get("unknown_members", [])
     if unknowns:

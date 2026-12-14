@@ -413,6 +413,55 @@ def test_mnb_parse_and_averages():
         mnb.parse_exchange_rates_xml(b"<not-xml")
 
 
+def test_coverage_start_str_all_frequencies():
+    # Regression (2026-12-14): dict-literal dispatch evaluated
+    # int(first) for every freq, crashing the daily MNB update
+    # whose period column holds datetime.date, not int codes.
+    assert update_dataset.coverage_start_str("M", 201001) == "2010-01"
+    assert update_dataset.coverage_start_str("Q", 20101) == "2010Q1"
+    assert update_dataset.coverage_start_str("Y", 2010) == "2010"
+    assert update_dataset.coverage_start_str("D", date(2010, 1, 4)) == "2010-01-04"
+
+
+def test_mnb_update_end_to_end_mocked(tmp_path, monkeypatch):
+    # Full update() path for mnb_eur_huf with the MNB fetch mocked
+    # (offline) and all writes redirected to tmp_path.
+    frame = pd.DataFrame(
+        {
+            "date": pd.to_datetime(["2026-12-10", "2026-12-11"]).date,
+            "eur_huf": [367.56, 368.31],
+            "source": pd.Categorical(["MNB", "MNB"]),
+        }
+    )
+    monkeypatch.setattr(
+        fetchers,
+        "fetch_mnb",
+        lambda start, end: (
+            frame,
+            {"validation": {"fixings": 2}, "unknown_members": []},
+        ),
+    )
+    monkeypatch.setattr(
+        datasets,
+        "dataset_path",
+        lambda dataset_id, root=None: str(tmp_path / "mnb.parquet"),
+    )
+    monkeypatch.setattr(
+        datasets,
+        "vintage_path",
+        lambda dataset_id, root=None: str(tmp_path / "mnb.json"),
+    )
+    monkeypatch.setattr(update_dataset, "read_vintage", lambda dataset_id: None)
+
+    summary = update_dataset.update("mnb_eur_huf", "incremental")
+
+    assert summary["latest_period"] == "2026-12-11"
+    assert summary["rows"] == 2
+    record = json.loads((tmp_path / "mnb.json").read_text(encoding="utf-8"))
+    assert record["coverage_start"] == "2026-12-10"
+    assert record["latest_period"] == "2026-12-11"
+
+
 def _price_frame():
     return pd.DataFrame(
         {
