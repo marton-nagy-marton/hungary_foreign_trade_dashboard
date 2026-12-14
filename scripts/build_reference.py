@@ -281,6 +281,19 @@ def build_partners_services():
                     "name_hu": "EU-27 (jelenlegi összetétel)",
                     "kind": "aggregate", "in_quarterly": 1,
                     "in_annual_cross": 1}
+    # Derived continent/residual aggregates (fetchers.
+    # add_continent_rows): published continent row where the source
+    # table has one, country-list sum otherwise; CT_RES is the
+    # exact remainder so continents + residual = world total.
+    for code, name in (("CT_EUR", "Európa"), ("CT_ASI", "Ázsia"),
+                       ("CT_AFR", "Afrika"),
+                       ("CT_NAM", "Észak-Amerika"),
+                       ("CT_SAM", "Dél-Amerika"),
+                       ("CT_OCE", "Óceánia"),
+                       ("CT_RES", "Egyéb és nem részletezett országok")):
+        seen[code] = {"partner_code": code, "ksh_code": "derived",
+                      "name_hu": name, "kind": "aggregate",
+                      "in_quarterly": 1, "in_annual_cross": 1}
     rows = [seen[code] for code in sorted(seen)]
     _write("partners_services.csv",
            ["partner_code", "ksh_code", "name_hu", "kind",
@@ -403,6 +416,19 @@ def build_sg_activities():
                     "name_hu": "EU-27 (jelenlegi összetétel)",
                     "kind": "aggregate", "in_quarterly": 1,
                     "in_annual_cross": 1}
+    # Derived continent/residual aggregates (fetchers.
+    # add_continent_rows): published continent row where the source
+    # table has one, country-list sum otherwise; CT_RES is the
+    # exact remainder so continents + residual = world total.
+    for code, name in (("CT_EUR", "Európa"), ("CT_ASI", "Ázsia"),
+                       ("CT_AFR", "Afrika"),
+                       ("CT_NAM", "Észak-Amerika"),
+                       ("CT_SAM", "Dél-Amerika"),
+                       ("CT_OCE", "Óceánia"),
+                       ("CT_RES", "Egyéb és nem részletezett országok")):
+        seen[code] = {"partner_code": code, "ksh_code": "derived",
+                      "name_hu": name, "kind": "aggregate",
+                      "in_quarterly": 1, "in_annual_cross": 1}
     rows = [seen[code] for code in sorted(seen)]
     _write("sg_activities.csv",
            ["activity_code", "name_hu", "in_old", "in_ebs"], rows)

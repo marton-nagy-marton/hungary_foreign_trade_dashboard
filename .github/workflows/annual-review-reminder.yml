@@ -5,7 +5,7 @@
 
 name: Annual review reminder
 
-"on":
+on:
   schedule:
     - cron: "15 8 7 1 *"
   workflow_dispatch:

@@ -1013,13 +1013,17 @@ def resolve_partner_selection(selection, domain, bontas, page):
                 goods_codes.update(_goods_aggregate_codes(item))
             if domain in ("Szolgáltatások", "Együtt"):
                 published = SERVICES_PUBLISHED_AGGREGATES.get(item)
-                quarterly_summed = (
-                    not annual_cross and item in (
-                        "Afrika", "Észak-Amerika", "Dél-Amerika"))
-                if published and not quarterly_summed:
+                if published:
                     for term in published:
                         if term not in services_terms:
                             services_terms.append(term)
+                    if annual_cross and item == "Óceánia":
+                        warnings.append(
+                            "Az Óceánia szolgáltatásforgalma éves "
+                            "bontásban csak a részletezett "
+                            "Ausztráliát tartalmazza; a térség többi "
+                            "része az Egyéb és nem részletezett "
+                            "országok csoportban szerepel.")
                 else:
                     members = aggregate_partner_codes(item, "services")
                     services_codes.update(members)
@@ -5001,10 +5005,25 @@ else:
         'számít. Az <b>EU-n kívüli országok</b> csoportja minden '
         'többi partnert tartalmaz, így az EU-n belüli és kívüli '
         'érték összege a <b>Világ összesen</b> értékét '
-        'adja. A világ összesen a különleges partnerkódokat is '
-        'tartalmazza (például nyílt tenger, meg nem nevezett '
-        'partner); ezek nem országok, ezért a rangsorokban nem '
-        'szerepelnek, de az összesenek részei. A termékek '
+        'adja. A szolgáltatásoknál az EU-n kívüli érték a világ '
+        'összesen és az EU-tagországok különbsége, ezért az '
+        'EU-országok szerint nem részletezett szolgáltatásforgalom '
+        'és az EU-intézményekkel folytatott forgalom is ebben a '
+        'csoportban szerepel. A világ összesen a különleges '
+        'partnerkódokat is tartalmazza (például nyílt tenger, meg '
+        'nem nevezett partner); ezek nem országok, ezért a '
+        'rangsorokban nem szerepelnek, de az összesenek részei. '
+        'A kontinensek összege önmagában nem adja ki a világ '
+        'összesen értékét: a szolgáltatások közzétett összesenei '
+        'országok szerint nem részletezett összegeket is '
+        'tartalmaznak. Ezeket az <b>Egyéb és nem részletezett '
+        'országok</b> csoport mutatja, így a kontinensek és ez a '
+        'csoport együtt pontosan a világ összesen értékét adja. '
+        'A szolgáltatások kontinensértékei a KSH közzétett '
+        'kontinensösszeseneit követik, ahol ilyen van; ezek '
+        'besorolása helyenként eltér az alábbi országlistáktól '
+        '(például Törökország a szolgáltatásoknál Európához, a '
+        'termékeknél Ázsiához tartozik). A termékek '
         'árindexénél a KSH EU-bontását használjuk, amelynek '
         'összetétele a régebbi években az akkori tagságot követi; '
         'ez csak a változatlan árakon számított értékeket érinti '
@@ -5026,6 +5045,13 @@ else:
             _members = ("Minden partnerország, valamint a "
                         "különleges partnerkódok (nyílt tenger, "
                         "készletek, meg nem nevezett partner).")
+        elif _name == "Egyéb és nem részletezett országok":
+            _members = ("A világ összesennek az a része, amely "
+                        "egyetlen kontinenshez sem sorolható: "
+                        "országok szerint nem részletezett "
+                        "összegek, nemzetközi szervezetek és "
+                        "különleges partnerkódok. A kontinensekkel "
+                        "együtt a világ összesen értékét adja.")
         elif _name == "EU-n kívüli országok":
             _members = ("Minden partner, amely nem szerepel az "
                         "Európai Unió csoportjában, beleértve az "

@@ -61,8 +61,18 @@ Fontos módszertani pontok (részletek a Módszertan oldalon):
   átfedésben a frissebb tábla nyer, ellenőrzés:
   `data/reference/services_chain_validation.json`). Az éves
   keresztbontás partneruniverzuma csonkolt, ezért az összesenek és
-  országcsoportok (kontinensek) a közzétett csoportösszesenekből
-  (TOTAL/E1/…) jönnek, nem a részletezett partnerek összegéből.
+  országcsoportok (kontinensek) nem a részletezett partnerek
+  összegéből jönnek. A kontinensek származtatott sorok (`CT_*`,
+  `fetchers.add_continent_rows`): ahol a forrástáblában van
+  közzétett kontinensösszesen, azt használjuk — a kódok jelentése
+  táblánként eltér (Ázsia: F2 a régebbi, S1 az újabb táblákban;
+  Afrika: XQ, illetve F1; a régebbi táblákban F1 Dél-Amerika) —,
+  ahol nincs, az országlista összegét. Az „Egyéb és nem
+  részletezett országok" (`CT_RES`) a pontos maradék, így a
+  kontinensek és ez a csoport együtt minden időszakban a világ
+  összesen értékét adják; ugyanígy EU + EU-n kívüli = világ
+  összesen (az EU-n kívüli érték tartalmazza az EU-országok
+  szerint nem részletezett szolgáltatásforgalmat is).
   Az éves összesen és kategóriarangsor a negyedéves
   marginálisokból 2010-től elérhető, a keresztbontás csak a bontási
   oldalakat korlátozza 2017-től. A rangsorokban csak országok

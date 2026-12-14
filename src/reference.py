@@ -24,6 +24,8 @@ PARTNER_CODES = [
     "TC","TD","TF","TG","TH","TJ","TK","TL","TM","TN","TO","TR","TT","TV",
     "TW","TZ","UA","UG","UM","US","UY","UZ","VA","VC","VE","VG","VI","VN",
     "VU","WF","WS","XC","XK","XL","XS","YE","YT","ZA","ZM","ZW",
+    # Services-only partners (absent from the goods tables):
+    "AX","GF","GG","GP","IM","JE","MC","MF","PR",
 ]
 # AN is retained: the KSH KN tables carry it as a partner.
 
@@ -112,16 +114,18 @@ COUNTRY_NAMES = {
     "TF": "Francia Déli Területek", "UM": "Amerikai Csendes-óceáni-szigetek",
     "XC": "Ceuta", "XK": "Koszovó", "XL": "Melilla", "XS": "Szerbia",
     "GG": "Guernsey", "IM": "Man-sziget", "JE": "Jersey", "MC": "Monaco",
+    "AX": "Åland", "GF": "Francia Guyana", "GP": "Guadeloupe",
+    "MF": "Saint-Martin", "PR": "Puerto Rico",
     "NB": "Országok szerint nem bontható összeg",
 }
 
 # Kontinens besorolas - minden nyers partner pontosan egy kontinenshez tartozik
 CONTINENT_MEMBERS = {
-    "Európa": ["AD","AL","AT","BA","BE","BG","BY","CH","CY","CZ","DE","DK","EE","ES","FI","FO","FR","GB","GI","GR","HR","IE","IS","IT","LI","LT","LU","LV","MD","ME","MK","MT","NL","NO","PL","PT","RO","RU","SE","SI","SJ","SK","SM","UA","VA","XK","XS"],
+    "Európa": ["AD","AL","AT","AX","BA","BE","BG","BY","CH","CY","CZ","DE","DK","EE","ES","FI","FO","FR","GB","GI","GR","HR","IE","IS","IT","LI","LT","LU","LV","MD","ME","MK","MT","NL","NO","PL","PT","RO","RU","SE","SI","SJ","SK","SM","UA","VA","XK","XS","GG","IM","JE","MC"],
     "Ázsia": ["AE","AF","AM","AZ","BH","BD","BN","BT","CN","GE","HK","ID","IL","IN","IO","IQ","IR","JO","JP","KG","KH","KP","KR","KW","KZ","LA","LB","LK","MM","MN","MO","MV","MY","NP","OM","PH","PK","PS","QA","SA","SG","SY","TH","TJ","TL","TM","TR","TW","UZ","VN","YE"],
     "Afrika": ["AO","BF","BI","BJ","BW","CD","CF","CG","CI","CM","CV","DJ","DZ","EG","EH","ER","ET","GA","GH","GM","GN","GQ","GW","KE","KM","LR","LS","LY","MA","MG","ML","MR","MU","MW","MZ","NA","NE","NG","RE","RW","SC","SD","SH","SL","SN","SO","SS","ST","SZ","TD","TG","TN","TZ","UG","XC","XL","YT","ZA","ZM","ZW"],
-    "Észak-Amerika": ["AG","AI","AN","AS","AW","BB","BL","BM","BQ","BS","BZ","CA","CR","CU","CW","DM","DO","GD","GL","GT","HN","HT","JM","KN","KY","LC","MQ","MS","MX","NI","PA","PM","SV","SX","TC","TT","US","VC","VG","VI"],
-    "Dél-Amerika": ["AR","BO","BR","CL","CO","EC","FK","GY","PE","PY","SR","UY","VE"],
+    "Észak-Amerika": ["AG","AI","AN","AS","AW","BB","BL","BM","BQ","BS","BZ","CA","CR","CU","CW","DM","DO","GD","GL","GP","GT","HN","HT","JM","KN","KY","LC","MF","MQ","MS","MX","NI","PA","PM","PR","SV","SX","TC","TT","US","VC","VG","VI"],
+    "Dél-Amerika": ["AR","BO","BR","CL","CO","EC","FK","GF","GY","PE","PY","SR","UY","VE"],
     "Óceánia": ["AQ","AU","BV","CC","CK","CX","FJ","FM","GS","GU","HM","KI","MH","MP","NC","NF","NR","NU","NZ","PF","PG","PN","PW","SB","TF","TK","TO","TV","UM","VU","WF","WS"],
 }
 
@@ -175,6 +179,11 @@ AGGREGATES = {
     "Dél-Amerika": list(CONTINENT_MEMBERS["Dél-Amerika"]),
     "Óceánia": list(CONTINENT_MEMBERS["Óceánia"]),
     "Különleges partnerkódok": list(SPECIAL_PARTNER_CODES),
+    # Residual partition member: continents + this = Világ összesen
+    # in both domains.  Goods codes are the special partners (the
+    # continent lists are countries only); services reads the
+    # derived CT_RES row (see SERVICES_PUBLISHED_AGGREGATES).
+    "Egyéb és nem részletezett országok": list(SPECIAL_PARTNER_CODES),
 }
 
 # HS2/KN2 fejezetek (a 00 bizalmas osszesito kod az alkalmazasban
@@ -331,24 +340,37 @@ def partner_name_to_codes(domain="goods"):
 # 26 member-country rows (fetchers.add_eu27_rows), NOT the
 # published B6 (EU-27 incl. institutions/unspecified) nor D1
 # (EU-28, older tables).  EU-n kívüli = TOTAL - EU27 exactly.
+# Continent aggregates read derived CT_* partner rows
+# (fetchers.add_continent_rows), never the raw published codes:
+# KSH code meanings shift between the EU-28-era tables
+# (KDA22/KDA02_W: Ázsia=F2, Észak-Amerika=E8, Dél-Amerika=F1,
+# Afrika=XQ) and the EU-27_2020 tables (KDA42/KDA32_W: Ázsia=S1,
+# Észak-Amerika=A2, Dél-Amerika=A7, Afrika=F1), and several
+# published continent rows do not exist in the quarterly marginal
+# at all.  Reading S1/A2/A7/F1 directly therefore returned zero
+# (Ázsia, Észak-/Dél-Amerika) or the wrong continent (Afrika=F1 =
+# Dél-Amerika) before 2019.  The derived rows use the published
+# continent aggregate where the source table has one and the
+# country-list sum otherwise; CT_RES is the exact remainder
+# TOTAL - sum(continents), so continents + residual = world total
+# by construction (audit 2026-12-14).
 SERVICES_PUBLISHED_AGGREGATES = {
     "Világ összesen": ((1, "TOTAL"),),
     "Európai Unió": ((1, "EU27"),),
     "EU-n kívüli országok": ((1, "TOTAL"), (-1, "EU27")),
-    "Európa": ((1, "E1"),),
-    "Ázsia": ((1, "S1"),),
-    # F1/A2/A7 exist in the annual cross only; the quarterly partner
-    # marginal lists every country, so quarterly continent sums over
-    # the country list are complete there (app decides by source).
-    "Afrika": ((1, "F1"),),
-    "Észak-Amerika": ((1, "A2"),),
-    "Dél-Amerika": ((1, "A7"),),
+    "Európa": ((1, "CT_EUR"),),
+    "Ázsia": ((1, "CT_ASI"),),
+    "Afrika": ((1, "CT_AFR"),),
+    "Észak-Amerika": ((1, "CT_NAM"),),
+    "Dél-Amerika": ((1, "CT_SAM"),),
+    "Óceánia": ((1, "CT_OCE"),),
+    "Egyéb és nem részletezett országok": ((1, "CT_RES"),),
 }
 # Aggregates with no published row in either services source; these
 # are summed over their (complete quarterly / truncated annual)
 # country lists, with an availability warning on annual pages when
 # members are missing from the cross.
-SERVICES_SUMMED_AGGREGATES = ("V4", "Szomszédos országok", "Óceánia")
+SERVICES_SUMMED_AGGREGATES = ("V4", "Szomszédos országok")
 
 # Services residual ("nem részletezett") partner codes.  They are
 # part of the published total but are NOT countries: they are never
@@ -373,6 +395,11 @@ SERVICES_RESIDUAL_NAMES = {
     "XP": "Egyéb országok (nem részletezett)",
     "Z1": "Egyéb EU-országok összesen",
     "Z2": "Egyéb EU-n kívüli európai országok összesen",
+    # Derived continent/residual rows (fetchers.add_continent_rows).
+    "CT_EUR": "Európa", "CT_ASI": "Ázsia", "CT_AFR": "Afrika",
+    "CT_NAM": "Észak-Amerika", "CT_SAM": "Dél-Amerika",
+    "CT_OCE": "Óceánia",
+    "CT_RES": "Egyéb és nem részletezett országok",
 }
 # Annual-cross additive partner set (verified exactly against the
 # TOTAL row for every year/flow, 2019-2025): listed countries EXCEPT

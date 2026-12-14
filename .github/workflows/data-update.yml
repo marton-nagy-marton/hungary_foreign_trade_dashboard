@@ -132,7 +132,7 @@
 
 name: Data update (KSH Statinfo)
 
-"on":
+on:
   schedule:
     # Weekdays 08:15 UTC = 09:15 CET / 10:15 CEST (see DST note above).
     - cron: "15 8 * * 1-5"

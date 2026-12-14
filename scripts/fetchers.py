@@ -21,6 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src import datasets  # noqa: E402
+from src.reference import (  # noqa: E402
+    CONTINENT_MEMBERS, PARTNER_ALIASES_SERVICES)
 from src import mnb as mnb_client  # noqa: E402
 import _fetch as fetch  # noqa: E402
 
@@ -363,6 +365,104 @@ def add_eu27_rows(data, period_column, *, category_column=None):
     return pd.concat([data, derived[data.columns]], ignore_index=True)
 
 
+# Derived continent partner rows (audit 2026-12-14).  KSH continent
+# aggregate codes change meaning between the EU-28-era tables
+# (KDA22/KDA02_W) and the EU-27_2020 tables (KDA42/KDA32_W), and
+# some continents have no published row in the quarterly marginal:
+#   continent        KDA22/KDA02_W   KDA42/KDA32_W   quarterly
+#   Európa           E1              E1              E1
+#   Ázsia            F2              S1              F2 / S1
+#   Észak-Amerika    E8 (annual)     A2 (annual)     country sum
+#   Dél-Amerika      F1 (annual)     A7 (annual)     country sum
+#   Afrika           XQ (annual)     F1 (annual)     country sum
+#   Óceánia          --              --              country sum
+# Reading the new-era codes directly returned zero (Ázsia,
+# Észak-/Dél-Amerika) or Dél-Amerika for Afrika before 2019, and
+# the six continents never summed to the world total because the
+# published totals also contain "nem részletezett" residuals,
+# institutions and the NB unspecified amount, which belong to no
+# continent list.  The derived CT_* rows use the published
+# continent aggregate where the source table has one and the
+# country-list sum otherwise; CT_RES = TOTAL - sum(continents) is
+# the explicit residual, so continents + CT_RES = TOTAL exactly
+# and EU27 + (TOTAL - EU27) = TOTAL exactly, in every period.
+_CONTINENT_DERIVED = (
+    ("CT_EUR", "Európa"), ("CT_ASI", "Ázsia"), ("CT_AFR", "Afrika"),
+    ("CT_NAM", "Észak-Amerika"), ("CT_SAM", "Dél-Amerika"),
+    ("CT_OCE", "Óceánia"))
+_CONTINENT_PUBLISHED = {
+    # (annual, old_era) -> {derived code: published partner code}
+    (False, True): {"CT_EUR": "E1", "CT_ASI": "F2"},
+    (False, False): {"CT_EUR": "E1", "CT_ASI": "S1"},
+    (True, True): {"CT_EUR": "E1", "CT_ASI": "F2", "CT_NAM": "E8",
+                   "CT_SAM": "F1", "CT_AFR": "XQ"},
+    (True, False): {"CT_EUR": "E1", "CT_ASI": "S1", "CT_NAM": "A2",
+                    "CT_SAM": "A7", "CT_AFR": "F1"},
+}
+_OLD_ERA_SOURCES = ("KSH:KDA22", "KSH:KDA02_W")
+
+
+def add_continent_rows(data, period_column, *, category_column=None):
+    """Append derived CT_* continent + CT_RES residual partner rows.
+
+    Groups by period/flow/source (and category for the annual
+    cross).  Only partner-marginal rows (category empty, or every
+    category in the cross) contribute; groups without a TOTAL row
+    are skipped.  Idempotent: existing CT_* rows are dropped first,
+    so re-running on stored data rebuilds them.
+    """
+    annual = category_column is not None
+    data = data[~data.partner.astype(str).str.startswith("CT_")]
+    partner_rows = data[data.partner.notna()]
+    if annual:
+        partner_rows = partner_rows[partner_rows[category_column]
+                                    .notna()]
+    elif "category" in data.columns:
+        partner_rows = partner_rows[partner_rows.category.isna()]
+    if not len(partner_rows):
+        return data
+    keys = [period_column, "flow", "source"]
+    if annual:
+        keys.append(category_column)
+    country_codes = {
+        derived: [PARTNER_ALIASES_SERVICES.get(code, code)
+                  for code in CONTINENT_MEMBERS[name]]
+        for derived, name in _CONTINENT_DERIVED}
+    derived_rows = []
+    grouped = partner_rows.groupby(keys, observed=True)
+    for key, group in grouped:
+        values = group.groupby(
+            group.partner.astype(str), observed=True).value_eur.sum()
+        if "TOTAL" not in values:
+            continue
+        old_era = key[2] in _OLD_ERA_SOURCES
+        published = _CONTINENT_PUBLISHED[(annual, old_era)]
+        continent_values = {}
+        for derived, _name in _CONTINENT_DERIVED:
+            if derived in published:
+                continent_values[derived] = float(
+                    values.get(published[derived], 0.0))
+            else:
+                continent_values[derived] = float(
+                    values.reindex(country_codes[derived]).sum())
+        continent_values["CT_RES"] = float(
+            values["TOTAL"] - sum(continent_values.values()))
+        base = dict(zip(keys, key if isinstance(key, tuple)
+                        else (key,)))
+        for derived, value in continent_values.items():
+            row = dict(base)
+            row["partner"] = derived
+            row["value_eur"] = value
+            if not annual and "category" in data.columns:
+                row["category"] = None
+            derived_rows.append(row)
+    if not derived_rows:
+        return data
+    derived = pd.DataFrame(derived_rows)
+    return pd.concat([data, derived[data.columns]],
+                     ignore_index=True)
+
+
 def fetch_services_quarterly(quarters, *, checkpoint=None, workers=1,
                              data_dir=None):
     """KDA12 category marginal + chained partner marginal.
@@ -453,6 +553,7 @@ def fetch_services_quarterly(quarters, *, checkpoint=None, workers=1,
     data = data[data.quarter.isin(quarters)]
     data = data[data.value_eur.notna() & (data.value_eur != 0)]
     data = add_eu27_rows(data, "quarter")
+    data = add_continent_rows(data, "quarter")
     validation = _services_reconciliation(data)
     stored = _finalise(data, "services_quarterly")
     return stored, {"validation": validation,
@@ -542,6 +643,8 @@ def fetch_services_annual(years, *, checkpoint=None, workers=1,
     data = data[data.year.isin(years)]
     data = data[data.value_eur.notna() & (data.value_eur != 0)]
     data = add_eu27_rows(data, "year", category_column="category")
+    data = add_continent_rows(data, "year",
+                              category_column="category")
     # Reconciliation: partition sum vs TOTAL category, per year/flow
     # at the TOTAL partner.
     partition = {r["code"] for r in

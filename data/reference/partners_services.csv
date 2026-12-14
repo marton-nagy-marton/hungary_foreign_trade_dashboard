@@ -409,3 +409,10 @@ Z2,K271_Z2,Egyéb EU-27-on kívüli országok összesen,residual,0,1
 ZA,K271_ZA,Dél-afrikai Köztársaság,country,1,1
 ZM,K271_ZM,Zambia,country,1,0
 ZW,K271_ZW,Zimbabwe,country,1,0
+CT_EUR,derived,Európa,aggregate,1,1
+CT_ASI,derived,Ázsia,aggregate,1,1
+CT_AFR,derived,Afrika,aggregate,1,1
+CT_NAM,derived,Észak-Amerika,aggregate,1,1
+CT_SAM,derived,Dél-Amerika,aggregate,1,1
+CT_OCE,derived,Óceánia,aggregate,1,1
+CT_RES,derived,Egyéb és nem részletezett országok,aggregate,1,1
