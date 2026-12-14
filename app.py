@@ -76,8 +76,11 @@ from src.reference import (  # noqa: E402
     SPECIAL_PARTNER_CODES,
     SPECIAL_PARTNER_NAMES,
     aggregate_partner_codes,
+    combine_partner_terms,
     partner_display_name,
     partner_name_to_codes,
+    services_aggregate_covers_code,
+    services_aggregate_union_terms,
 )
 from src.service_taxonomy import (  # noqa: E402
     SERVICE_CATEGORY_EXAMPLES,
@@ -1000,7 +1003,7 @@ def resolve_partner_selection(selection, domain, bontas, page):
     annual_cross = bontas == "Éves" and page in BREAKDOWN_PAGES + (
         "Lekérdezés",)
     goods_codes = set()
-    services_terms = []
+    services_published_names = []
     services_codes = set()
     warnings = []
     name_to_goods = partner_name_to_codes("goods")
@@ -1014,9 +1017,8 @@ def resolve_partner_selection(selection, domain, bontas, page):
             if domain in ("Szolgáltatások", "Együtt"):
                 published = SERVICES_PUBLISHED_AGGREGATES.get(item)
                 if published:
-                    for term in published:
-                        if term not in services_terms:
-                            services_terms.append(term)
+                    if item not in services_published_names:
+                        services_published_names.append(item)
                     if annual_cross and item == "Óceánia":
                         warnings.append(
                             "Az Óceánia szolgáltatásforgalma éves "
@@ -1053,20 +1055,21 @@ def resolve_partner_selection(selection, domain, bontas, page):
                         "nem részletezett, ezért az együttes értékben "
                         "csak a termékforgalom szerepel ennél az "
                         "országnál.")
-    # Overlapping aggregate + member country: count once.  A detail
-    # code already covered by a selected published aggregate (or by
-    # Világ összesen) is dropped from the detail set.
-    if services_terms:
-        covered = set()
-        for item in aggregate_names:
-            if item == "Világ összesen":
-                covered = None
-                break
-            covered.update(aggregate_partner_codes(item, "services"))
-        if covered is None:
-            services_codes = set()
-        else:
-            services_codes -= covered
+    # Overlapping selections are a union, in any order: published
+    # aggregates combine over disjoint atoms (EU + non-EU = world,
+    # world + EU = world, Európa + EU = Európa), and a detail or
+    # summed-aggregate code already inside a selected published
+    # aggregate is dropped so it counts once (EU + Németország =
+    # EU; V4 + non-EU keeps the V4 countries, which are not inside
+    # non-EU).  Goods codes are a plain set union already.
+    services_terms = services_aggregate_union_terms(
+        services_published_names)
+    if services_published_names:
+        services_codes = {
+            code for code in services_codes
+            if not any(services_aggregate_covers_code(name, code)
+                       for name in services_published_names)
+        }
     if any(name_to_goods.get(item, [None])[0]
            in GOODS_CONFIDENTIAL_PARKING for item in selection) and \
             aggregate_names:
@@ -1350,7 +1353,10 @@ def _services_terms_frame_quarterly(quarters, terms, codes, bucket,
         tuple(sorted(partner_set)), None, include_source, bucket,
         deflate=constant)
     frame = _ensure_provisional(frame.rename(columns={"quarter": "idoszak"}))
-    terms_by_code = {code: coeff for coeff, code in terms}
+    # Sum coefficients by code; overwriting made the result depend
+    # on selection order (EU + non-EU vs non-EU + EU).
+    terms_by_code = {code: coeff for coeff, code in
+                     combine_partner_terms(terms)}
     return aggregate_frame(_apply_terms(frame, terms_by_code),
                            ["idoszak", "flow"])
 
@@ -1367,7 +1373,10 @@ def _services_terms_frame_annual(periods, terms, codes, category_set,
         tuple(sorted(category_set)) if category_set is not None else None,
         ("partner",) + tuple(grain), include_source, deflate=constant)
     frame = _ensure_provisional(frame.rename(columns={"year": "idoszak"}))
-    terms_by_code = {code: coeff for coeff, code in terms}
+    # Sum coefficients by code; overwriting made the result depend
+    # on selection order (EU + non-EU vs non-EU + EU).
+    terms_by_code = {code: coeff for coeff, code in
+                     combine_partner_terms(terms)}
     dimensions = ["idoszak", "flow", *grain]
     return aggregate_frame(_apply_terms(frame, terms_by_code), dimensions)
 
@@ -5027,7 +5036,13 @@ else:
         'árindexénél a KSH EU-bontását használjuk, amelynek '
         'összetétele a régebbi években az akkori tagságot követi; '
         'ez csak a változatlan árakon számított értékeket érinti '
-        'kismértékben. Az egyes csoportokba tartozó országok:</div>',
+        'kismértékben. Ha több, egymást átfedő országcsoportot vagy '
+        'országot választ ki, az érték az egyesítésüket mutatja: '
+        'minden partner csak egyszer számít bele. Így az Európai '
+        'Unió és az EU-n kívüli országok együtt a Világ összesen '
+        'értékét adja, az Európai Unió és egy EU-tagország együtt '
+        'pedig az Európai Unió értékét. Az egyes csoportokba '
+        'tartozó országok:</div>',
         unsafe_allow_html=True)
 
     def _aggregate_members_text(name):

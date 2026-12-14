@@ -372,6 +372,100 @@ SERVICES_PUBLISHED_AGGREGATES = {
 # members are missing from the cross.
 SERVICES_SUMMED_AGGREGATES = ("V4", "Szomszédos országok")
 
+# Overlapping geo selections are a UNION: every partner counts once,
+# whatever the selection order (bug 2026-12-14: EU + non-EU gave
+# non-EU alone in one order and world + EU in the other, because the
+# signed terms were collapsed into a dict by partner code, the last
+# coefficient winning).  The published aggregates above are unions of
+# disjoint atoms -- EU, Europe-minus-EU, the other continents and
+# the residual -- since every EU member is in the Europe list and
+# continents + residual partition the world total.  The union of any
+# selection of published aggregates is therefore the sum of the
+# atoms it covers, expressed back in stored partner rows.
+_SERVICES_ATOM_TERMS = {
+    "EU": ((1, "EU27"),),
+    "EUR_X_EU": ((1, "CT_EUR"), (-1, "EU27")),
+    "ASI": ((1, "CT_ASI"),),
+    "AFR": ((1, "CT_AFR"),),
+    "NAM": ((1, "CT_NAM"),),
+    "SAM": ((1, "CT_SAM"),),
+    "OCE": ((1, "CT_OCE"),),
+    "RES": ((1, "CT_RES"),),
+}
+_SERVICES_AGGREGATE_ATOMS = {
+    "Világ összesen": frozenset(_SERVICES_ATOM_TERMS),
+    "Európai Unió": frozenset({"EU"}),
+    "EU-n kívüli országok": frozenset(
+        set(_SERVICES_ATOM_TERMS) - {"EU"}),
+    "Európa": frozenset({"EU", "EUR_X_EU"}),
+    "Ázsia": frozenset({"ASI"}),
+    "Afrika": frozenset({"AFR"}),
+    "Észak-Amerika": frozenset({"NAM"}),
+    "Dél-Amerika": frozenset({"SAM"}),
+    "Óceánia": frozenset({"OCE"}),
+    "Egyéb és nem részletezett országok": frozenset({"RES"}),
+}
+
+
+def combine_partner_terms(terms):
+    """Sum signed (coefficient, code) terms by code, dropping zeros.
+
+    Never collapse by overwriting: (1, EU27) + (-1, EU27) cancels,
+    it does not become whichever term came last.
+    """
+    combined = {}
+    for coefficient, code in terms:
+        combined[code] = combined.get(code, 0) + coefficient
+    return tuple(sorted(
+        ((coefficient, code) for code, coefficient in combined.items()
+         if coefficient),
+        key=lambda term: term[1]))
+
+
+def services_aggregate_union_terms(names):
+    """Signed partner-row terms for the union of published aggregates.
+
+    Order-independent and overlap-safe: EU + non-EU = world,
+    world + EU = world, Európa + EU = Európa, Európa + non-EU =
+    world, continents + residual = world.
+    """
+    atoms = frozenset().union(*(
+        _SERVICES_AGGREGATE_ATOMS[name] for name in names
+        if name in _SERVICES_AGGREGATE_ATOMS)) if names else frozenset()
+    if not atoms:
+        return ()
+    if atoms == _SERVICES_AGGREGATE_ATOMS["Világ összesen"]:
+        return ((1, "TOTAL"),)
+    if atoms == _SERVICES_AGGREGATE_ATOMS["EU-n kívüli országok"]:
+        return ((1, "TOTAL"), (-1, "EU27"))
+    return combine_partner_terms(
+        term for atom in atoms for term in _SERVICES_ATOM_TERMS[atom])
+
+
+def services_aggregate_covers_code(name, code):
+    """True when a detail partner code is already inside a published
+    aggregate's stored row, so adding it separately would double-count.
+
+    Based on what the rows actually contain: EU27 is the member-
+    country sum (special codes are NOT inside it), non-EU is
+    TOTAL - EU27 (every non-member, incl. NB and special codes, is
+    inside), continents cover their country lists, and the residual
+    covers everything in no continent list (NB, special codes).
+    """
+    if name == "Világ összesen":
+        return True
+    if name == "Európai Unió":
+        return code in EU_MEMBERS_HU_NELKUL
+    if name == "EU-n kívüli országok":
+        return code not in EU_MEMBERS_HU_NELKUL
+    if name in CONTINENT_MEMBERS:
+        return code in aggregate_partner_codes(name, "services")
+    if name == "Egyéb és nem részletezett országok":
+        return all(
+            code not in aggregate_partner_codes(continent, "services")
+            for continent in CONTINENT_MEMBERS)
+    return False
+
 # Services residual ("nem részletezett") partner codes.  They are
 # part of the published total but are NOT countries: they are never
 # ranked as partners and never selectable individually; the gap

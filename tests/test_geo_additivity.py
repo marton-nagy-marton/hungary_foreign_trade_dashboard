@@ -3,6 +3,7 @@
 import os
 
 import pandas as pd
+import pytest
 from conftest import *  # noqa: F401,F403  (ROOT, APP_SOURCE, run_app, ...)
 
 from src.reference import AGGREGATES, CONTINENT_MEMBERS, SERVICES_PUBLISHED_AGGREGATES  # noqa: E402
@@ -201,3 +202,160 @@ def test_continent_member_lists_cover_services_countries():
         .astype(str)
     )
     assert uncovered <= unspecified, uncovered
+
+
+# --- Overlapping geo selections are a union (bug 2026-12-14) --------
+# EU + non-EU gave non-EU alone in one selection order and
+# world + EU in the other: signed terms were collapsed into a dict
+# by partner code, last coefficient winning.  Selections must be
+# order-independent unions with no double-counting.
+
+def test_services_aggregate_union_is_order_independent():
+    import itertools
+
+    from src.reference import (
+        combine_partner_terms,
+        services_aggregate_union_terms,
+    )
+
+    # Coefficients cancel, never overwrite.
+    assert combine_partner_terms([(1, "EU27"), (-1, "EU27")]) == ()
+    assert combine_partner_terms([(-1, "EU27"), (1, "EU27")]) == ()
+
+    world = ((1, "TOTAL"),)
+    cases = [
+        (["Európai Unió", "EU-n kívüli országok"], world),
+        (["Világ összesen", "Európai Unió"], world),
+        (["Világ összesen", "EU-n kívüli országok"], world),
+        (["Európa", "EU-n kívüli országok"], world),
+        (CONTINENTS + ["Egyéb és nem részletezett országok"], world),
+        (["Európa", "Európai Unió"], ((1, "CT_EUR"),)),
+        (["Európai Unió"], ((1, "EU27"),)),
+        (["EU-n kívüli országok"], ((1, "TOTAL"), (-1, "EU27"))),
+    ]
+    for selection, expected in cases:
+        for permutation in itertools.permutations(selection):
+            terms = services_aggregate_union_terms(list(permutation))
+            assert combine_partner_terms(terms) == \
+                combine_partner_terms(expected), permutation
+    # Disjoint aggregates simply add.
+    terms = services_aggregate_union_terms(["Ázsia", "Európai Unió"])
+    assert combine_partner_terms(terms) == \
+        combine_partner_terms([(1, "CT_ASI"), (1, "EU27")])
+
+
+def test_services_aggregate_union_values_on_stored_data():
+    # Evaluate union terms against the stored rows (latest complete
+    # year derived from the data, never pinned): quarterly marginal
+    # and annual cross must both give world for EU + non-EU in
+    # either order, and Europe for Európa + EU.
+    from src.reference import services_aggregate_union_terms
+
+    def evaluate(totals, selection):
+        return sum(
+            coeff * totals.get(code, 0.0)
+            for coeff, code in services_aggregate_union_terms(selection)
+        )
+
+    quarterly = _services_quarterly()
+    partner = quarterly[quarterly.category.isna()]
+    years = partner[partner.partner == "TOTAL"].groupby(
+        partner.quarter // 10).quarter.nunique()
+    year = int(years[years == 4].index.max())
+    for flow in (1, 2):
+        totals = partner[
+            (partner.quarter // 10 == year) & (partner.flow == flow)
+        ].groupby("partner").value_eur.sum()
+        world = totals["TOTAL"]
+        for selection in (
+            ["Európai Unió", "EU-n kívüli országok"],
+            ["EU-n kívüli országok", "Európai Unió"],
+            ["Világ összesen", "Európai Unió"],
+            CONTINENTS + ["Egyéb és nem részletezett országok"],
+        ):
+            assert evaluate(totals, selection) == \
+                pytest.approx(world, rel=1e-9), selection
+        assert evaluate(totals, ["Európa", "Európai Unió"]) == \
+            pytest.approx(totals["CT_EUR"], rel=1e-9)
+
+    annual = _services_annual()
+    cross = annual[annual.category == "TOTAL"]
+    year = int(cross.year.max())
+    for flow in (1, 2):
+        totals = cross[
+            (cross.year == year) & (cross.flow == flow)
+        ].groupby("partner").value_eur.sum()
+        for selection in (
+            ["Európai Unió", "EU-n kívüli országok"],
+            ["EU-n kívüli országok", "Európai Unió"],
+        ):
+            assert evaluate(totals, selection) == \
+                pytest.approx(totals["TOTAL"], rel=1e-9), selection
+
+
+def test_services_aggregate_coverage_for_detail_codes():
+    from src.reference import services_aggregate_covers_code as covers
+
+    # Member country: inside EU and Európa, outside non-EU/residual.
+    assert covers("Európai Unió", "DE")
+    assert covers("Európa", "DE")
+    assert not covers("EU-n kívüli országok", "DE")
+    assert not covers("Egyéb és nem részletezett országok", "DE")
+    # V4 members are not inside non-EU: V4 + non-EU must keep them.
+    for code in ("CZ", "SK", "PL"):
+        assert not covers("EU-n kívüli országok", code)
+    # Non-member: inside non-EU, outside EU.
+    assert covers("EU-n kívüli országok", "GB")
+    assert not covers("Európai Unió", "GB")
+    # Unspecified amount: inside world/non-EU/residual only.
+    assert covers("Világ összesen", "NB")
+    assert covers("EU-n kívüli országok", "NB")
+    assert covers("Egyéb és nem részletezett országok", "NB")
+    assert not covers("Európai Unió", "NB")
+
+
+def test_goods_aggregate_code_union_is_order_independent():
+    # Goods selections resolve to a plain code set union.
+    world = set(AGGREGATES["Világ összesen"])
+    assert set(AGGREGATES["Európai Unió"]) | \
+        set(AGGREGATES["EU-n kívüli országok"]) == world
+    continents = set().union(*(set(AGGREGATES[name]) for name in CONTINENTS))
+    assert continents | set(
+        AGGREGATES["Egyéb és nem részletezett országok"]) == world
+    # Európa + EU = Európa plus the intra-EU special codes, which
+    # are in the EU aggregate but in no continent list.
+    assert set(AGGREGATES["Európa"]) | \
+        set(AGGREGATES["Európai Unió"]) == \
+        set(AGGREGATES["Európa"]) | {"QR", "QV", "QY"}
+
+
+def _first_kpi_value(at):
+    import re
+
+    for element in at.markdown:
+        if 'class="kpi-cim"' in element.value:
+            match = re.search(r'kpi-ertek">([^<]+)<', element.value)
+            assert match, element.value
+            return match.group(1)
+    raise AssertionError("no KPI card rendered")
+
+
+def test_geo_selection_order_does_not_change_kpi():
+    # Live bug repro: services, EU + non-EU vs non-EU + EU must both
+    # equal the world KPI; same for the pooled domain.
+    year = str(latest_complete_year())
+    for domain in ("Szolgáltatások", "Együtt"):
+        values = {}
+        for label, selection in (
+            ("world", ["Világ összesen"]),
+            ("eu_first", ["Európai Unió", "EU-n kívüli országok"]),
+            ("noneu_first", ["EU-n kívüli országok", "Európai Unió"]),
+            ("world_eu", ["Világ összesen", "Európai Unió"]),
+        ):
+            at = run_app(base_state(
+                domain, "Földrajzi bontás", "Éves", year, year,
+                geo_selected_partners=selection))
+            values[label] = _first_kpi_value(at)
+        assert values["eu_first"] == values["world"], (domain, values)
+        assert values["noneu_first"] == values["world"], (domain, values)
+        assert values["world_eu"] == values["world"], (domain, values)
