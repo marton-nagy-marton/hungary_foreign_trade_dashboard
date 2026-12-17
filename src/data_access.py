@@ -55,6 +55,28 @@ SERVICES_AGGREGATE_PARTNER_CODES = [
     "F2", "F3", "F6", "X1", "X2", "X7", "XQ", "Z1", "Z2",
 ]
 
+def _empty_frame(columns):
+    """Empty slice with the dtypes a non-empty slice would carry.
+
+    A bare ``pd.DataFrame(columns=...)`` gives every column object
+    dtype; downstream arithmetic on ``value_eur`` then fails with
+    "Can only string multiply by an integer" (live bug: a partner
+    absent from the services annual cross).  Empty results are a
+    legitimate answer (unreported partner), never a type error.
+    """
+    dtypes = {
+        "flow": "int8",
+        "value_eur": "float64",
+        "provisional": bool,
+        "provisional_int": "int8",
+        "missing_factors": "int64",
+    }
+    return pd.DataFrame({
+        column: pd.Series(dtype=dtypes.get(column, object))
+        for column in columns
+    })
+
+
 # dataset_id -> candidate file names under data/ (first existing wins)
 DATASET_FILES = {
     "goods_monthly": ["goods_monthly.parquet"],
@@ -387,7 +409,7 @@ def _slice_query(con, info, *, period_column, raw_periods, grain,
                        "value_eur"]
             if include_source:
                 columns.append("source")
-            frame = pd.DataFrame(columns=columns)
+            frame = _empty_frame(columns)
             if include_source:
                 frame["source"] = pd.Series(dtype=str)
             return frame
@@ -437,7 +459,7 @@ def _finalise(frame, raw_to_canonical, period_name, categorical=()):
                    "provisional"]
         if "source" in frame.columns:
             columns.append("source")
-        return pd.DataFrame(columns=columns)
+        return _empty_frame(columns)
     frame = frame.copy()
     frame[period_name] = frame["raw_period"].map(
         {str(k): v for k, v in raw_to_canonical.items()}
@@ -446,7 +468,7 @@ def _finalise(frame, raw_to_canonical, period_name, categorical=()):
     if frame.empty:
         columns = [period_name, "flow", *categorical, "value_eur",
                    "provisional"]
-        return pd.DataFrame(columns=columns)
+        return _empty_frame(columns)
     frame["flow"] = frame["flow"].astype("int8")
     if "provisional_int" in frame.columns:
         frame["provisional"] = frame["provisional_int"].fillna(0) > 0
@@ -677,8 +699,8 @@ def _services_marginal_query(con, info, raw_periods, marginal, filters,
     flow_column = info.column("flow")
     source_column = info.column("source") if include_source else None
     if not raw_periods:
-        return 0 if count_only else pd.DataFrame(
-            columns=["raw_period", "flow", "value_eur"]
+        return 0 if count_only else _empty_frame(
+            ["raw_period", "flow", "value_eur"]
             + ([marginal] if marginal in ("category", "partner") else [])
             + (["source"] if include_source else []))
     params = []

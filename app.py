@@ -947,15 +947,32 @@ def deflator_at_frequency(domain, bontas, trade_latest_native):
 def _ensure_provisional(frame):
     if frame is not None and "provisional" not in frame.columns:
         frame = frame.copy()
-        frame["provisional"] = False
+        frame["provisional"] = pd.Series(
+            False, index=frame.index, dtype=bool)
     return frame
+
+
+def _empty_totals_frame(columns):
+    """Empty frame with numeric value/flow dtypes.
+
+    Bare ``pd.DataFrame(columns=...)`` columns are object dtype, so
+    arithmetic on an empty ``value_eur`` raises "Can only string
+    multiply by an integer" -- the live crash when a selected
+    country is not reported separately in the services files.
+    """
+    dtypes = {"flow": "int8", "value_eur": "float64",
+              "provisional": bool}
+    return pd.DataFrame({
+        column: pd.Series(dtype=dtypes.get(column, object))
+        for column in columns
+    })
 
 
 def aggregate_frame(frame, dimensions):
     """Sum an aggregated slice to the requested dimensions."""
     if frame is None or frame.empty:
         columns = list(dimensions) + ["value_eur", "provisional"]
-        return pd.DataFrame(columns=columns)
+        return _empty_totals_frame(columns)
     frame = _ensure_provisional(frame)
     grouped = frame.groupby(
         list(dimensions), as_index=False, observed=True,
@@ -1337,8 +1354,14 @@ def services_frame(periods, bontas, partners=None, categories=None,
 
 def _apply_terms(frame, terms_by_code):
     frame = frame.copy()
-    frame["value_eur"] = frame["value_eur"] * frame["partner"].astype(
-        str).map(terms_by_code).fillna(1)
+    # Coerce both sides numeric: an empty slice (partner not
+    # reported separately in the services files) must stay an
+    # empty numeric frame, never object/string dtype arithmetic.
+    coefficients = pd.to_numeric(
+        frame["partner"].astype(str).map(terms_by_code),
+        errors="coerce").fillna(1.0)
+    frame["value_eur"] = pd.to_numeric(
+        frame["value_eur"], errors="coerce") * coefficients
     return frame
 
 
@@ -1346,8 +1369,8 @@ def _services_terms_frame_quarterly(quarters, terms, codes, bucket,
                                     include_source, constant):
     partner_set = {code for _coeff, code in terms} | set(codes or ())
     if not partner_set:
-        return pd.DataFrame(columns=["idoszak", "flow", "value_eur",
-                                     "provisional"])
+        return _empty_totals_frame(
+            ["idoszak", "flow", "value_eur", "provisional"])
     frame = cached_services_quarterly(
         stamp("services_quarterly"), tuple(quarters), "partner",
         tuple(sorted(partner_set)), None, include_source, bucket,
@@ -1366,7 +1389,7 @@ def _services_terms_frame_annual(periods, terms, codes, category_set,
     partner_set = {code for _coeff, code in terms} | set(codes or ())
     if not partner_set:
         columns = ["idoszak", "flow", *grain, "value_eur", "provisional"]
-        return pd.DataFrame(columns=columns)
+        return _empty_totals_frame(columns)
     frame = cached_services_annual(
         stamp("services_annual_cross"), tuple(periods),
         tuple(sorted(partner_set)),

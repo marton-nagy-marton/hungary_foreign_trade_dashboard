@@ -359,3 +359,64 @@ def test_geo_selection_order_does_not_change_kpi():
         assert values["eu_first"] == values["world"], (domain, values)
         assert values["noneu_first"] == values["world"], (domain, values)
         assert values["world_eu"] == values["world"], (domain, values)
+
+
+def _country_absent_from_services_annual():
+    goods = pd.read_parquet(os.path.join(ROOT, "data", "goods_monthly.parquet"))
+    annual = _services_annual()
+    absent = sorted(set(goods.partner.astype(str)) - set(annual.partner))
+    # A real selectable country, not a special/aggregate code.
+    from src.reference import partner_display_name
+
+    for code in absent:
+        name = partner_display_name(code)
+        if len(code) == 2 and name != code:
+            return code, name
+    raise AssertionError("no goods country absent from services annual cross")
+
+
+def test_country_absent_from_services_annual_renders_kpi():
+    # Live crash: pooled annual geo filter to a country not
+    # reported separately in the services files raised TypeError
+    # (string multiply) in _apply_terms on the empty services slice.
+    _code, name = _country_absent_from_services_annual()
+    year = str(latest_complete_year())
+    for domain in ("Együtt", "Szolgáltatások"):
+        at = run_app(base_state(
+            domain, "Földrajzi bontás", "Éves", year, year,
+            geo_selected_partners=[name]))
+        assert not at.exception, (domain, name, at.exception)
+        _first_kpi_value(at)
+
+
+def test_absent_country_selection_order_does_not_change_kpi():
+    _code, name = _country_absent_from_services_annual()
+    year = str(latest_complete_year())
+    values = {}
+    for label, selection in (
+        ("absent_first", [name, "Európai Unió"]),
+        ("eu_first", ["Európai Unió", name]),
+        ("noneu_first", ["EU-n kívüli országok", name]),
+        ("absent_noneu", [name, "EU-n kívüli országok"]),
+    ):
+        at = run_app(base_state(
+            "Együtt", "Földrajzi bontás", "Éves", year, year,
+            geo_selected_partners=selection))
+        assert not at.exception, (label, at.exception)
+        values[label] = _first_kpi_value(at)
+    assert values["absent_first"] == values["eu_first"], values
+    assert values["noneu_first"] == values["absent_noneu"], values
+
+
+def test_empty_services_slice_has_numeric_value_dtype():
+    from src import data_access as da
+
+    code, _name = _country_absent_from_services_annual()
+    con, infos = con_infos()
+    year = str(latest_complete_year())
+    frame = da.services_annual_slice(
+        con, infos["services_annual_cross"], [year],
+        partners={code}, categories={"TOTAL"}, grain=("partner",))
+    assert frame.empty
+    assert pd.api.types.is_numeric_dtype(frame["value_eur"])
+    assert pd.api.types.is_bool_dtype(frame["provisional"])
