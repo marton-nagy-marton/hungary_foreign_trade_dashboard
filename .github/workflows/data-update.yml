@@ -135,7 +135,8 @@ name: Data update (KSH Statinfo)
 on:
   schedule:
     # Weekdays 08:15 UTC = 09:15 CET / 10:15 CEST (see DST note above).
-    - cron: "15 8 * * 1-5"
+    - cron: "15 10 * * 1-5"
+      timezone: "Europe/Budapest"
   workflow_dispatch:
     inputs:
       dataset:
