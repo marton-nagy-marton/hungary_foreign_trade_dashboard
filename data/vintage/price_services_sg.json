@@ -7,25 +7,25 @@
     "SG2A03"
   ],
   "coverage_start": "2010Q1",
-  "coverage_end": "2026Q2",
-  "latest_period": "2026Q2",
+  "coverage_end": "2026Q3",
+  "latest_period": "2026Q3",
   "latest_complete_period": {
-    "M": "2026-06",
-    "Q": "2026Q2",
+    "M": "2026-09",
+    "Q": "2026Q3",
     "Y": "2025"
   },
   "provisional_periods": [],
-  "fetched_at": "2026-12-12T23:56:12+01:00",
-  "last_success_at": "2026-12-12T23:56:12+01:00",
-  "last_attempt_at": "2026-12-12T23:56:12+01:00",
-  "expected_next_period": "2026Q3",
+  "fetched_at": "2026-12-18T09:13:45+01:00",
+  "last_success_at": "2026-12-18T09:13:45+01:00",
+  "last_attempt_at": "2026-12-18T09:13:45+01:00",
+  "expected_next_period": "2026Q4",
   "expected_window": {
-    "start": "2026-12-17",
-    "end": "2027-01-01"
+    "start": "2027-03-19",
+    "end": "2027-04-03"
   },
   "revision_window": "trailing 8 quarters every update; late-Mar annual revision; monthly full re-pull",
-  "row_count": 3672,
-  "content_hash": "9b18ddd41e260d612b2636db9df45bbc13cea25510e411f3b8b51095327d54f8",
+  "row_count": 3732,
+  "content_hash": "dddb79371c38731b881670f5975fefbd85a590f517422afdf2463a7fdaaf6d33",
   "schema_version": 1,
   "mapping_version": 1,
   "status": "ok",
@@ -335,7 +335,9 @@
         "splice_ratio": 0.9807753677705477
       }
     },
-    "rows": 3672,
+    "rows": 3732,
+    "extra_columns": [],
+    "periods_continuous": true,
     "periods": [
       "20101",
       "20102",
@@ -402,13 +404,65 @@
       "20253",
       "20254",
       "20261",
-      "20262"
+      "20262",
+      "20263"
     ],
     "expected_periods_ok": true,
+    "series_ended_early": [
+      [
+        "('B-ALL', '494')",
+        "20204"
+      ],
+      [
+        "('B-ALL', '521')",
+        "20204"
+      ],
+      [
+        "('B-ALL', '5224')",
+        "20204"
+      ],
+      [
+        "('B-ALL', '532')",
+        "20204"
+      ],
+      [
+        "('B-ALL', '69+702')",
+        "20204"
+      ],
+      [
+        "('B-ALL', '812')",
+        "20204"
+      ],
+      [
+        "('B-B', '494')",
+        "20204"
+      ],
+      [
+        "('B-B', '521')",
+        "20204"
+      ],
+      [
+        "('B-B', '5224')",
+        "20204"
+      ],
+      [
+        "('B-B', '532')",
+        "20204"
+      ],
+      [
+        "('B-B', '69+702')",
+        "20204"
+      ],
+      [
+        "('B-B', '812')",
+        "20204"
+      ]
+    ],
+    "series_complete": true,
     "index_level_min": 59.683190139105044,
     "index_level_max": 438.2573955948043
   },
   "missed_release": null,
-  "deflator_base": "latest index period (today's prices); stored levels anchored 2021 average = 100, deflation uses level ratios",
-  "fx_convention": "HUF-based index; V_const = V_EUR * (E_t/E_latest) / (P_t/P_latest), E = MNB period-average EUR/HUF"
+  "deflator_base": "common base quarter for goods and services (latest quarter observed in both KE and SG; goods base level/FX are the base quarter's averages); stored levels anchored 2021 average = 100, deflation uses level ratios",
+  "fx_convention": "HUF-based index; V_const = V_EUR * (E_t/E_base) / (P_t/P_base), E = MNB period-average EUR/HUF"
 }
