@@ -921,13 +921,13 @@ def fetch_price_services(*, checkpoint=None, workers=1, data_dir=None,
         scope, era = cube_meta[chunk.cube]
         tidy["scope"], tidy["era"], tidy["cube"] = scope, era, chunk.cube
         tidy = tidy.rename(columns={"value": "index_level"})
-        unknowns += fetch.unknown_members(
-            frame, raw_cols["group"], set(), "sg activity (raw)")
         records.append(tidy)
     data = pd.concat(records, ignore_index=True)
     data = data[data.index_level.notna()]
-    # Unknown check on harmonised codes (raw-code check above only logs
-    # with an empty known set; replace with the real comparison).
+    # Unknown check on harmonised codes against the reference taxonomy.
+    # Raw Y581_* codes are inventory-known TEÁOR'08 members and are
+    # harmonised above; checking them against an empty set would flag
+    # every known member once per chunk.
     unknowns = [{"dimension": "sg activity", "code": code, "name": code}
                 for code in sorted(set(data.group) - known_activities)]
     for unknown in unknowns:
