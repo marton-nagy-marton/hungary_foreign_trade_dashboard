@@ -604,6 +604,24 @@ def test_probe_ssq_and_print_parsing():
     assert update_dataset._parse_print_value(b"no numbers here") is None
 
 
+def test_probe_form_missing_error_carries_page_context():
+    # 2026-12-28: all five Monday probes failed with a bare
+    # "form with submit tab.show.button not found", leaving outage
+    # vs structure change indistinguishable in the logs/issues.
+    body = ("<html><head><title>Karbantartás</title></head>"
+            "<body>Az oldal karbantartás miatt nem elérhető.</body>"
+            "</html>").encode("utf-8")
+    with pytest.raises(update_dataset.ProbeError) as excinfo:
+        update_dataset._submit_form(
+            None, "https://statinfo.ksh.hu/Statinfo/error.jsp",
+            body, "tab.show.button")
+    message = str(excinfo.value)
+    assert "tab.show.button" in message
+    assert "error.jsp" in message
+    assert "Karbantartás" in message
+    assert f"bytes={len(body)}" in message
+
+
 def _stadat_gdp_xlsx(rows):
     import io
 

@@ -245,6 +245,24 @@ class _StdlibSession:
             ) from exc
 
 
+def _page_context(page_url, body):
+    """One-line description of an unexpected page, for probe errors.
+
+    A bare "form not found" cannot distinguish a Statinfo outage or
+    maintenance page from a genuine structure change (2026-12-28:
+    all five Monday probes failed that way and the logs carried no
+    page context at all).  Final URL + size + title/text snippet
+    makes the next failure diagnosable from the issue alone.
+    """
+    text = body.decode("utf-8", errors="replace")
+    title = re.search(r"<title[^>]*>(.*?)</title>", text,
+                      flags=re.I | re.S)
+    stripped = re.sub(r"<[^>]+>", " ", text)
+    stripped = " ".join(stripped.split())[:160]
+    label = " ".join(title.group(1).split()) if title else stripped
+    return f"url={page_url} bytes={len(body)} page={label!r}"
+
+
 def _submit_form(session, page_url, body, submit_name):
     for form in _parse_forms(body):
         if any(inp.get("name") == submit_name for inp in form["inputs"]):
@@ -253,7 +271,8 @@ def _submit_form(session, page_url, body, submit_name):
                 _form_data(form, submit_name)).encode()
             return session.request("POST", action, data=data, headers={
                 "Content-Type": "application/x-www-form-urlencoded"})
-    raise ProbeError(f"form with submit {submit_name} not found")
+    raise ProbeError(f"form with submit {submit_name} not found "
+                     f"({_page_context(page_url, body)})")
 
 
 def _multipart(fields, file_field, filename, payload):
@@ -283,7 +302,8 @@ def statinfo_probe_value(cube, rows, columns, deadline,
         "GET", f"{STATINFO_BASE}/QueryServlet?ha={cube}")
     text = body.decode("utf-8", errors="replace")
     if "nincs engedélyezve" in text or "adatbázishoz" in text:
-        raise ProbeError(f"{cube} detail page is an error page")
+        raise ProbeError(f"{cube} detail page is an error page "
+                         f"({_page_context(url, body)})")
     _submit_form(session, url, body, "tab.show.button")
     url, body = session.request(
         "POST", f"{STATINFO_BASE}/haViewer.jsp",
