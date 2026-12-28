@@ -322,7 +322,12 @@ jobs:
                   tail = (proc.stderr or proc.stdout or "").strip().splitlines()[-3:]
                   print(f"::warning::{ds_id} probe failed (exit {proc.returncode}): "
                         + " | ".join(tail))
-                  return "update", f"probe-error: exit {proc.returncode}", payload
+                  detail = str(payload.get("reason") or "").strip()
+                  detail = detail.removeprefix("probe-error:").strip()
+                  reason = f"probe-error: exit {proc.returncode}"
+                  if detail and detail not in reason:
+                      reason = f"{reason}: {detail}"[:300]
+                  return "update", reason, payload
               return payload["action"], payload.get("reason") or "probe", payload
 
           updates, missed, rows = [], [], []
